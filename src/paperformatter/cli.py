@@ -7,6 +7,7 @@ Commands:
     convert                 convert article Markdown or txt to Word (.docx)
 """
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from .generator import generate_skeleton
 from .md2docx import convert_markdown
 from .seed_data import PROFILES
 
-DEFAULT_DB = "data/vak_rules.db"
+DEFAULT_DB = os.environ.get("PAPERFORMATTER_DB", "data/vak_rules.db")
 
 
 def _open_db(args):

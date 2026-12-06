@@ -5,6 +5,7 @@ Left  - the article editor: Markdown text (saved to .md/.txt), figures,
 Right - the assessment panel: circular gauges for relevance, novelty and
         borrowing percent, a detailed breakdown and a downloadable report.
 """
+import os
 import re
 import shutil
 from pathlib import Path
@@ -41,7 +42,7 @@ from ..generator import generate_skeleton
 from ..md2docx import convert_markdown
 from .score_widgets import ScoreBoard
 
-DEFAULT_DB = "data/vak_rules.db"
+DEFAULT_DB = os.environ.get("PAPERFORMATTER_DB", "data/vak_rules.db")
 IMAGE_FILTER = "Изображения (*.png *.jpg *.jpeg *.tif *.tiff *.bmp);;Все файлы (*)"
 DOC_FILTER = ("Статьи (*.md *.txt);;Markdown (*.md);;Текст (*.txt)"
               ";;Все файлы (*)")
