@@ -90,3 +90,21 @@ def test_convert_real_article(tmp_path, db):
     assert len(doc.tables) >= 2
     # images embedded (inline shapes) - 3 figures in the article
     assert len(doc.inline_shapes) == 3
+
+
+def test_convert_txt_cli(tmp_path):
+    from docx import Document
+    from paperformatter.cli import main
+    from paperformatter.rules_db import init_db
+
+    db_path = tmp_path / "rules.db"
+    init_db(db_path).close()
+    source = tmp_path / "article.txt"
+    source.write_text("Заголовок статьи\n\nПервый абзац текста.\n\nВторой абзац.\n", encoding="utf-8")
+    out = tmp_path / "article.docx"
+
+    assert main(["convert", "--db", str(db_path), str(source), "-o", str(out)]) == 0
+
+    texts = [p.text for p in Document(str(out)).paragraphs]
+    assert "Первый абзац текста." in texts
+    assert "Второй абзац." in texts

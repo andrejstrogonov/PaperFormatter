@@ -4,7 +4,7 @@ Commands:
     init-db                 create/fill the SQLite rule base
     show                    print rules, styles and sections of a profile
     generate                generate an article skeleton in Markdown
-    convert                 convert article Markdown to Word (.docx)
+    convert                 convert article Markdown or txt to Word (.docx)
 """
 import argparse
 import sys
@@ -69,10 +69,15 @@ def cmd_generate(args):
     return 0
 
 
+SOURCE_SUFFIXES = (".md", ".txt")
+
+
 def cmd_convert(args):
     conn = _open_db(args)
     md_path = Path(args.input)
-    md_text = md_path.read_text(encoding="utf-8")
+    if md_path.suffix.lower() not in SOURCE_SUFFIXES:
+        raise SystemExit(f"Unsupported input format: {md_path.suffix} (expected .md or .txt)")
+    md_text = md_path.read_text(encoding="utf-8-sig")
     out = convert_markdown(
         md_text, args.out, conn, profile=args.profile,
         number_sections=not args.no_numbering, base_dir=md_path.parent)
@@ -108,7 +113,7 @@ def build_parser():
     p_gen.add_argument("-o", "--out", default="vak_article_skeleton.md")
     p_gen.set_defaults(func=cmd_generate)
 
-    p_conv = sub.add_parser("convert", help="сконвертировать Markdown в Word")
+    p_conv = sub.add_parser("convert", help="сконвертировать Markdown или txt в Word")
     p_conv.add_argument("--db", default=DEFAULT_DB)
     p_conv.add_argument("--profile", default="template",
                         choices=rules_db_seed_profiles())
