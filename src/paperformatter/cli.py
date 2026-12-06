@@ -86,6 +86,11 @@ def cmd_convert(args):
     return 0
 
 
+def cmd_ui(args):
+    from .ui import run
+    return run()
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="paperformatter",
@@ -122,6 +127,9 @@ def build_parser():
     p_conv.add_argument("--no-numbering", action="store_true",
                         help="не нумеровать разделы")
     p_conv.set_defaults(func=cmd_convert)
+
+    p_ui = sub.add_parser("ui", help="открыть редактор статьи с оценкой")
+    p_ui.set_defaults(func=cmd_ui)
 
     return parser
 

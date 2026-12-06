@@ -13,6 +13,8 @@ dependencies:
   - pip:
       # runtime
       - python-docx>=1.1
+      # GUI editor (paperformatter ui)
+      - PyQt6>=6.6
       # Word COM verification on Windows (optional but recommended here)
       - pywin32>=306 ; sys_platform == "win32"
       # development

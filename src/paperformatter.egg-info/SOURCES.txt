@@ -6,6 +6,7 @@ src/paperformatter/cli.py
 src/paperformatter/generator.py
 src/paperformatter/latexlite.py
 src/paperformatter/md2docx.py
+src/paperformatter/metrics.py
 src/paperformatter/rules_db.py
 src/paperformatter/seed_data.py
 src/paperformatter.egg-info/PKG-INFO
@@ -14,6 +15,11 @@ src/paperformatter.egg-info/dependency_links.txt
 src/paperformatter.egg-info/entry_points.txt
 src/paperformatter.egg-info/requires.txt
 src/paperformatter.egg-info/top_level.txt
+src/paperformatter/ui/__init__.py
+src/paperformatter/ui/main_window.py
+src/paperformatter/ui/score_widgets.py
 tests/test_generator.py
 tests/test_md2docx.py
+tests/test_metrics.py
 tests/test_rules_db.py
+tests/test_ui.py

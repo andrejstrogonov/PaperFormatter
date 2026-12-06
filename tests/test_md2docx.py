@@ -94,6 +94,7 @@ def test_convert_real_article(tmp_path, db):
 
 def test_convert_txt_cli(tmp_path):
     from docx import Document
+
     from paperformatter.cli import main
     from paperformatter.rules_db import init_db
 

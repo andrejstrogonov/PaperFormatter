@@ -5,6 +5,8 @@ Summary: Генератор статей ВАК: правила журналов
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 Requires-Dist: python-docx>=1.1
+Provides-Extra: gui
+Requires-Dist: PyQt6>=6.6; extra == "gui"
 
 # PaperFormatter
 
