@@ -1,0 +1,413 @@
+=== PARAGRAPHS ===
+  0 [$_Статья_название] align=None Название статьи
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  1 [$_Автор] align=None Инициалы фамилия студента
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  2 [$_Должность] align=None Студент бакалавр (магистр)
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  3 [$_Автор] align=None Инициалы Фамилия научного руководителя
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  4 [$_Должность] align=None Должность научного руководителя
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  5 [$_Раздел_название_без_номера] align=None Введение
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  6 [$_Абзац_(обычный)] align=None При получении замечаний по почте – сохранять историю переписки!
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  7 [$_Абзац_(обычный)] align=None Объем статьи в студенческий сборник не должен превышать 5-8 страниц. Формат листа А5. Имя файла статьи должно состоять из фамилии первого автора (студента), например, Иванов.doc. Статья подготавливает
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  8 [$_Абзац_(обычный)] align=None Файлы Шаблон.doc (Template.doc) и Пример.doc (Example.doc) имеют все необходимые форматы полей, стилей и оформлены по правилам издательства, которых необходимо придерживаться.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+  9 [$_Абзац_(обычный)] align=None Оформление работы должны строго выполняться с использованием только стилей, которые представлены в данном шаблоне. Вызов контекстного окна стилей осуществляется через клавиши Alt + Ctrl + Shift + S ил
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 10 [$_Абзац_(обычный)] align=None На рис. 1 показан вид данного документа c открытым списком стилей в Microsoft Word 2003.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 11 [$_Рисунок_название_с_номером] align=None Список стилей документа в MS Word 2003
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 12 [$_Абзац_(обычный)] align=None Набор стилей используется для форматирования текста статьи (абзацев, заголовков, рисунков, таблиц и т. д.). Все стили в данном шаблоне начинаются с префикса $_ – основные стили или @_ – служебные или 
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 13 [$_Абзац_(обычный)] align=None Стили имеют интуитивно понятные названия, однако определить назначения каждого стиля всегда можно путем выделения соответствующего абзаца (поставить курсор) в данном документе или в примерах правильно
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 14 [$_Абзац_(обычный)] align=None В табл. 1 для большинства стилей указано, когда они должны использоваться.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 15 [$_Таблица_название] align=None Назначение стилей
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 16 [$_Абзац_(обычный)] align=None Окончание таблицы 1
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 17 [$_Раздел_название_с_номером] align=None Оформление рисунков
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 18 [$_Абзац_(обычный)] align=None Рисунки выполняются в форматах JPEG, TIF разрешением не ниже 200 dpi, ширина рисунка не должна превышать 11 см. Простые рисунки предпочтительно выполнять с помощью редактора Word на основе графических
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 19 [$_Абзац_(обычный)] align=None Если рисунок в тексте присутствует в единственном экземпляре, то он не нумеруется. Например: Рисунок. Список стилей документа в MS Word 2003. В этом случае применяется стиль $_Рисунок_название_без_ном
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': True, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 20 [$_Абзац_(обычный)] align=None На рис. 2 приводится пример оформления рисунка, состоящего из нескольких частей, с использованием стилей $_Рисунок_позиция
+_(а_б_в_г_и_т_д).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 21 [$_Рисунок_позиция_(а_б_в_г_и_т_д)] align=None а										б											в											г
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 22 [$_Рисунок_название_с_номером] align=None Результат сегментации с оптимальными по критерию IMP порогами: a – оператор Собеля, б – оператор Превитта, 
+в – метод выделения границ по регионам, г – метод выделения границ по регионам с учетом окре
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 23 [$_Абзац_(обычный)] align=None Для рисунков лучше использовать наибольшее разрешение из возможного, а непосредственно в самом документе Microsoft Word устанавливать нужный масштаб. Это позволит в печатной версии документа получить 
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 24 [$_Абзац_(обычный)] align=None Тот же пример (рис. 3), но в нем части рисунка размещены в две строки. Примеры оформления одиночных рисунков также встречаются в данном документе.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 25 [$_Раздел_название_с_номером] align=None Оформление таблиц
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 26 [$_Абзац_(обычный)] align=None Таблицы должны иметь подписи. Нумерация таблиц сквозная. Например: Табл. 1. Назначение стилей (для заголовка таблицы применять стиль $_Таблица_заголовок_с_номером, для подписи к таблице применять стил
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 27 [$_Абзац_(обычный)] align=None Ширина таблицы не должна превышать 11 см (обратите внимание, Microsoft Word вставляет по умолчанию таблицы более широкие, добавляя к ширине таблицы отступы слева и справа в ячейках).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 28 [$_Абзац_(обычный)] align=None Если таблица в тексте присутствует в единственном экземпляре, то она не нумеруется. Например: Таблица. Назначение стилей (для заголовка таблицы применять стиль $_Таблица_заголовок_без_номера).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 29 [$_Абзац_(обычный)] align=None По тексту ссылка на таблицы сокращаются до табл. (Например: табл. 1). Исключением является случай использования единственной таблицы в статье – в этом случае используется слово целиком (Например: табл
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 30 [$_Рисунок_позиция_(а_б_в_г_и_т_д)] align=None а																б
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 31 [$_Рисунок_позиция_(а_б_в_г_и_т_д)] align=None в																	г
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 32 [$_Рисунок_название_с_номером] align=None Результат сегментации с оптимальными по критерию IMP порогами: a – оператор Собеля, б – оператор Превитта, 
+в – метод выделения границ по регионам, г – метод выделения границ по регионам с учетом окре
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 33 [$_Раздел_название_с_номером] align=None Оформление формул
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 34 [$_Абзац_(обычный)] align=None Формулы подготавливаются в редакторе формул Microsoft Equation 3.0 (или Math Type) и должны быть вставлены как объекты (OLE-объекты) реализуется через Вставка → Объект → Microsoft Equation 3 (Вставка 
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 35 [$_Абзац_(обычный)] align=None В связи с чем, нельзя использовать стандартные формулы MS Word (Вставка → Формула). Допускается оформление формул: в одном OLE-объекте только одна строка формулы (за исключением особых случаев, таких 
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 36 [$_Абзац_(обычный)] align=None Для обеспечения нумерации формул также с помощью стилей необходимо использовать таблицы с невидимыми границами (формируется автоматически при использовании макроса – alt + F), как в примерах ниже.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 37 [$_Абзац_(обычный)] align=None Пример формулы:
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 38 [$_Абзац_(обычный)] align=None В данных таблицах стиль абзаца в левой ячейке с формулой – $_Формула, стиль в правой ячейке – $_Формула_номер. $_Формула_номер обеспечивает автоматическую нумерацию формул. (Кроме того, при желании мо
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 39 [$_Абзац_(обычный)] align=None Нумерация формул в макросах, как и других объектов, предусмотрена только сквозная.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 40 [$_Абзац_(обычный)] align=None Если возникает необходимость в тексте использовать переменные из формул, то также необходимо использовать объекты Equation 3.0 или MathType, в которых фигурирует только одна переменная (использовать в
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 41 [$_Абзац_(обычный)] align=None Для вашего удобства написаны специальные макросы, которые такие таблицы создают автоматически (см. раздел макросы).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 42 [$_Абзац_(обычный)] align=None Если макросы для формул по какой-то причине использоваться не будут, то для их оформления по описанным выше правилам необходимо скопировать вручную таблицы с невидимыми границами.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 43 [$_Раздел_название_с_номером] align=None Ссылки на нумерованные разделы из текста работы
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 44 [$_Абзац_(обычный)] align=None В работе при желании можно ссылаться на нумерованные разделы (номера рисунков, таблиц, листингов и использованных источников) в виде перекрестных ссылок на абзацы (Ссылки → Перекрестные ссылки → Абзац
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 45 [$_Абзац_(обычный)] align=None Переключить вид Текст полей ↔ Значение полей можно комбинациями Shift + F9 – для одного поля, Alt + F9 – для всех полей; F9 – обновить выделенные поля.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 46 [$_Абзац_(обычный)] align=None Использование перекрестных ссылок облегчает работу с документом, т. к. номера в ссылках будут автоматически меняться при добавлении новых нумерованных объектов (например, вставки рисунка выше).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 47 [$_Абзац_(обычный)] align=None (Для облегчения добавления перекрестных ссылок с нужным форматированием и т. п. со временем планируется добавить соответствующий макрос.)
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 48 [$_Абзац_(обычный)] align=None Использование перекрестных ссылок не является обязательным требованием, можно указывать номера просто текстом (при этом не забудьте проверить в конечной версии документа, что все значения правильные).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 49 [$_Раздел_название_с_номером] align=None Макросы
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 50 [$_Абзац_(обычный)] align=None Для удобства работы с данным шаблоном написан ряд макросов. Для использования макросов необходимо для данного документа разрешить их выполнение.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 51 [$_Абзац_(обычный)] align=None Как правило, пакет Microsoft Word при открытии документа предупреждает, что в файле присутствуют макросы и спрашивает, разрешить ли их выполнения, или же, в новых версиях, показывает, сверху, непосред
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 52 [$_Рисунок_название_с_номером] align=None Предупреждение системы безопасности о наличии макросов
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 53 [$_Абзац_(обычный)] align=None Макросы в Microsoft Office потенциально очень опасны, т.к. могут сделать что угодно под правами пользователя, который открывает документ с макросами. Поэтому прежде чем доверять макросам в данном шабл
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 54 [$_Список_с_маркером] align=None Вид → Макросы  → Макросы → Изменить (в новых версиях Microsoft Word)
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 55 [$_Список_с_маркером] align=None Сервис → Макрос  → Редактор Visual Basic (в старых версиях Microsoft Word)
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 56 [$_Абзац_(обычный)] align=None После того, как вы убедитесь, что в данном шаблоне макросы ничего предосудительного не делают, можете их разрешить для данного документа.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 57 [$_Абзац_(обычный)] align=None В табл. 2 перечисляются сочетания клавиш, к которым привязаны макросы, с описанием, что они делают, а в табл. 0 дополнительные сочетания клавиш. Данные макросы не являются обязательными для использова
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 58 [$_Таблица_название] align=None Список макросов
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 59 [$_Таблица_название] align=None Дополнительные сочетания клавиш (не макросы)
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 60 [$_Абзац_(обычный)] align=None Продолжение таблицы 3
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 61 [$_Раздел_название_без_номера] align=None Ошибки нумерации списков
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 62 [$_Абзац_с_номером] align=None В некоторых случаях нумерация списка начинается не с 1, для исправления достаточно в контекстном меню для абзаца выбрать «Начать нумерацию с 1».
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 63 [$_Абзац_с_номером] align=None Макросы Alt + N и Alt + U сбрасывает признак «Начать нумерацию с 1», если он установлен, во всех нумерованных объектах. В этом случае необходимо в финальной версии статьи еще раз для нужных абзацев вы
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 64 [$_Раздел_название_без_номера] align=None Список литературы
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 65 [$_Абзац_(обычный)] align=None Литературные ссылки следует нумеровать в прямых скобках, нумерация сквозная. В случае нумерации диапазона источников необходимо весь диапазон включать в прямые скобки. Например: [1-4].
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 66 [$_Абзац_(обычный)] align=None Библиографическое описание составляется по ГОСТ 7.1-2003 «Библиографическая запись. Библиографическое описание. Общие требования и правила составления» и ГОСТ 7.82-2001 «Библиографическая запись. Библ
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 67 [$_Абзац_(обычный)] align=None Библиографическое описание описывается в разделе «Список литературы» (применять стиль $_Раздел_название_без_номера). Для самого списка применяется стиль $_Список_литературы. Следует избегать использов
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': True, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 68 [$_Абзац_(обычный)] align=None Примеры наиболее используемых библиографических описаний приведены ниже.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 69 [@_Ручное_форматирование] align=None Книги 1, 2, 3 автора:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 70 [$_Список_литературы] align=None Кириллов, В. И. Логика : учебник для юрид. вузов / В. И. Кириллов ; Моск. гос. юрид. академия. – 6-е изд., перераб. и доп. – М. : Проспект, 2009. – 233 с.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 71 [$_Список_литературы] align=None Грушевицкая, Т. Г. Культурология : учебник для вузов / Т. Г. Грушевицкая, А.П. Садохин. – 3-е изд., перераб. и доп. – М. : ЮНИТИ-ДАНА, 2008. – 687 с.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 72 [@_Ручное_форматирование] align=None Книги 4 и более авторов:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 73 [$_Список_литературы] align=None Философия : учебник / Н. С. Савкин [и др.] ; отв. ред. Н. С. Савкин. – 3-е изд., испр. – Саранск : Морд. ун-т, 2004. – 355 с.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 74 [@_Ручное_форматирование] align=None Журналы 1, 2, 3 автора:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 75 [$_Список_литературы] align=None Казаков, Н. А. Запоздалое признание : повесть / Н. Казаков // На боевом посту. – 2000. – № 9. – С. 64-76.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 76 [$_Список_литературы] align=None Баталов, А. Л. Сакральная топография средневекового города / А. Л. Баталов, Л. А. Беляев // Известия Института христианской культуры средневековья. – Москва, 1998. – Т. 1. – С. 13-22.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 77 [$_Список_литературы] align=None Боголюбов, А. Н. О вещественных резонансах в волноводе с неоднородным заполнением / А. Н. Боголюбов, А. Л. Делицын, М. Д. Малых // Вестник Московского университета. Сер. 3, Физика. Астрономия. – 2001.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 78 [@_Ручное_форматирование] align=None Журналы 4 и более авторов:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 79 [$_Список_литературы] align=None Мониторинг состояния оборудования систем связи в трубопроводном транспорте нефти / Л. И. Григорьев [и др.] // Автоматизация, телемеханизация и связь в нефтяной промышленности. – 2007. – № 5. – С. 3-8.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 80 [@_Ручное_форматирование] align=None Материалы конференции:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 81 [$_Список_литературы] align=None Моисеева, М. В. Японская мультипликация и ее восприятие в России / М. В. Моисеева, Е. В. Кудряшева // Социокультурная миссия университета в современном обществе : сб. тр. участников I Всерос. научно-п
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 82 [@_Ручное_форматирование] align=None Патентные документы:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 83 [$_Список_литературы] align=None Приемопередающее устройство [Текст] : пат. 2187888 Российская Федерация : МПК H 04 В 1/38, Н 04 J 13/00 / Чугаева В. И. ; заявитель и патентообладатель Воронеж. науч.-ислед. ин-т связи. – № 2000131736
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 84 [$_Список_литературы] align=None Пат. 2187888 Российская Федерация, МПК7 H 04 В 1/38, Н 04 J 13/00. Приемопередающее устройство [Текст] / Чугаева В. И. ; заявитель и патентообладатель Воронеж. науч.-ислед. ин-т связи. – № 2000131736/
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 85 [@_Ручное_форматирование] align=None ГОСТЫ:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 86 [$_Список_литературы] align=None Стекло безопасное для наземного транспорта. Общие технические условия [Текст] : ГОСТ 5727-88. – Изд. сент. 2001 с Изм. 1, 2, 3 (ИУС. 1992. № 2; ИУС. 1999. № 1; ИУС. 2001. № 11). – Взамен ГОСТ 5727-83 
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 87 [$_Список_литературы] align=None ГОСТ Р 517721–2001. Аппаратура радиоэлектронная бытовая. Входные и выходные параметры и типы соединений. Технические требования [Текст]. – Введ. 2002-01-01. – М. : Изд-во стандартов, 2001. – IV, 27 с.
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 88 [@_Ручное_форматирование] align=None Ресурсы локального доступа:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 89 [$_Список_литературы] align=None Сидыганов, В. У. Модель Москвы [Электронный ресурс] : электрон, карта Москвы и Подмосковья / В. У. Сидыганов, С. Ю. Толмачев, Ю. Э. Цыганков. – Версия 2.0. – Электрон, дан. и прогр. – М. : FORMOZA, 19
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 90 [$_Список_литературы] align=None Атлас-98 [Электронный ресурс] : 3D., 1998. – 1 электрон. опт. диск (CD-ROM).
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 91 [@_Ручное_форматирование] align=None Сетевые ресурсы:
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 92 [$_Список_литературы] align=None Исследовано в России [Электронный ресурс] : многопредмет. науч. журн. / Моск. физ.-техн. ин-т. – Электрон. журн. – Режим доступа: http://zhumal.mipt.rssi.ru
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 93 [$_Список_литературы] align=None Электронный каталог ГПНТБ России [Электронный ресурс] : база данных. – Режим доступа : http://www.gpntb.ru/win/search/help/el-cat.html
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 94 [@_Ручное_форматирование] align=JUSTIFY (3) При описании URL-адресов в конце URL-адреса точка не ставится!
+      run: {'bold': True, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+ 95 [$_Абзац_(обычный)] align=None В библиографических описаниях и в тексте материалов следует различать дефис («-»), который используется, как правило, внутри слов для их разделения, использования сокращения, указания диапазона страни
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+      run: {'bold': None, 'italic': None, 'size': 'None', 'name': None, 'caps': None}
+
+=== STYLES USED ===
+$_Абзац_(обычный)
+$_Абзац_с_номером
+$_Автор
+$_Должность
+$_Раздел_название_без_номера
+$_Раздел_название_с_номером
+$_Рисунок
+$_Рисунок_название_с_номером
+$_Рисунок_позиция_(а_б_в_г_и_т_д)
+$_Список_литературы
+$_Список_с_маркером
+$_Статья_название
+$_Таблица_заголовок_с_номером
+$_Таблица_название
+@_Ручное_форматирование
+
+=== STYLE DEFINITIONS ===
+{"name": "Normal", "font": "Times New Roman", "size": "177800", "bold": null, "italic": null, "first_line_indent": "450215", "space_after": "127000", "alignment": "None"}
+{"name": "Heading 2", "font": "Cambria", "size": "None", "bold": true, "italic": true, "first_line_indent": "None", "space_after": "38100", "alignment": "None"}
+{"name": "Default Paragraph Font", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "Normal Table", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+style error: '_NumberingStyle' object has no attribute 'font'
+{"name": "$_Автор", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "76200", "alignment": "RIGHT (2)"}
+{"name": "List Paragraph", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Организация", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "CENTER (1)"}
+{"name": "$_Аннотация", "font": null, "size": "None", "bold": null, "italic": true, "first_line_indent": "None", "space_after": "76200", "alignment": "None"}
+{"name": "$_Копирайт", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Листинг", "font": "Courier New", "size": "101600", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "76200", "alignment": "LEFT (0)"}
+{"name": "$_Листинг_название", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Листинг_заголовок_с_номером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Листинг_заголовок_без_номера", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Статья_название", "font": null, "size": "139700", "bold": true, "italic": null, "first_line_indent": "None", "space_after": "38100", "alignment": "CENTER (1)"}
+{"name": "$_Раздел_название_с_номером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Раздел_название_без_номера", "font": null, "size": "None", "bold": true, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "CENTER (1)"}
+{"name": "$_Рисунок", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "50800", "alignment": "CENTER (1)"}
+{"name": "$_Рисунок_название_с_номером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Рисунок_название_без_номера", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "101600", "alignment": "CENTER (1)"}
+{"name": "$_Рисунок_позиция_(а_б_в_г_и_т_д)", "font": null, "size": "None", "bold": null, "italic": false, "first_line_indent": "None", "space_after": "50800", "alignment": "LEFT (0)"}
+{"name": "$_Рисунок_пояснение", "font": null, "size": "None", "bold": null, "italic": true, "first_line_indent": "0", "space_after": "25400", "alignment": "CENTER (1)"}
+{"name": "$_Список_литературы", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Список_с_маркером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "LEFT (0)"}
+{"name": "$_Список_с_номером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "LEFT (0)"}
+{"name": "$_Таблица_название", "font": null, "size": "None", "bold": null, "italic": true, "first_line_indent": "0", "space_after": "38100", "alignment": "CENTER (1)"}
+{"name": "$_Таблица_заголовок_с_номером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Таблица_заголовок_без_номера", "font": null, "size": "None", "bold": null, "italic": true, "first_line_indent": "None", "space_after": "38100", "alignment": "LEFT (0)"}
+{"name": "$_Таблица_содержимое", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "None", "alignment": "LEFT (0)"}
+{"name": "$_Абзац_(обычный)", "font": "Times New Roman", "size": "None", "bold": null, "italic": null, "first_line_indent": "269875", "space_after": "None", "alignment": "JUSTIFY (3)"}
+{"name": "$_Абзац_с_маркером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "$_Абзац_с_номером", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+style error: '_NumberingStyle' object has no attribute 'font'
+{"name": "$_Формула", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "12700", "alignment": "CENTER (1)"}
+{"name": "$_Формула_номер", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "RIGHT (2)"}
+{"name": "@_Сноска_линия", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "@_Страница_номер", "font": null, "size": "139700", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "None", "alignment": "CENTER (1)"}
+{"name": "@_Оглавление_номер", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "LEFT (0)"}
+{"name": "@_Ручное_форматирование", "font": "Times New Roman", "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+style error: '_NumberingStyle' object has no attribute 'font'
+style error: '_NumberingStyle' object has no attribute 'font'
+{"name": "Placeholder Text", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "Table Grid", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "footnote text", "font": null, "size": "127000", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "Текст сноски Знак", "font": "Times New Roman", "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "footnote reference", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "endnote text", "font": null, "size": "127000", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+{"name": "Текст концевой сноски Знак", "font": "Times New Roman", "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "endnote reference", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "$_Сноска", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "None", "alignment": "LEFT (0)"}
+{"name": "Заголовок 2 Знак", "font": "Cambria", "size": "177800", "bold": true, "italic": true, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "Balloon Text", "font": "Tahoma", "size": "101600", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "0", "alignment": "None"}
+{"name": "Текст выноски Знак", "font": "Tahoma", "size": "101600", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "MTConvertedEquation", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "$_Должность", "font": null, "size": "127000", "bold": null, "italic": null, "first_line_indent": "0", "space_after": "0", "alignment": "RIGHT (2)"}
+{"name": "$_Должность Знак", "font": "Times New Roman", "size": "None", "bold": null, "italic": null, "first_line_indent": null, "space_after": null, "alignment": null}
+{"name": "$_Ключевые_слова", "font": null, "size": "None", "bold": null, "italic": null, "first_line_indent": "None", "space_after": "None", "alignment": "None"}
+
+=== SECTIONS (page setup) ===
+{"section": 0, "page_width_cm": 14.800791666666667, "page_height_cm": 21.00086111111111, "left_cm": 2.00025, "right_cm": 1.7991666666666666, "top_cm": 1.4993055555555554, "bottom_cm": 2.6493611111111113}
+
+=== TABLES ===
+--- table 0: rows=8 cols=2
+   | Название стиля | Когда используется
+   | $_Статья_название | Название статьи
+   | $_Автор | ФИО и email авторов статьи
+   | $_Должность | Для студентов указывается: студент бакал
+--- table 1: rows=11 cols=2
+   | Продолжение табл. 1 | Продолжение табл. 1
+   | Название стиля | Когда используется
+   | $_Абзац_с_номером | Перед абзацем будет приписан номер
+(нуме
+   | $_Абзац_с_маркером | Перед абзацем будет добавлено тире
+--- table 2: rows=9 cols=2
+   | $_Таблица_заголовок
+_с_номером | Номер таблицы, применяется к пустому абз
+   | $_Таблица_заголовок
+_без_номера | Заголовок «Таблица» в случае, если в раб
+   | $_Таблица_название | Название таблицы сразу после абзаца $_Та
+   | $_Таблица_содержимое | Содержимое всех ячеек таблицы
+(может исп
+--- table 3: rows=1 cols=2
+   |  | 
+--- table 4: rows=1 cols=2
+   |  | 
+--- table 5: rows=3 cols=2
+   | Сочетание клавиш | Действие (описание макроса)
+   | Alt + E | Вставка объекта Equation в текущую позиц
+   | Alt + 1 | Размер 100% для всех выделенных объектов
+--- table 6: rows=3 cols=2
+   | Сочетание клавиш | Действие (описание макроса)
+   | Alt + F | Добавление формулы с номером (F – Formul
+   | Alt + U | Восстановление стилей (включает Alt + N)
+--- table 7: rows=2 cols=2
+   | Сочетание клавиш | Действие (описание макроса)
+   | Alt + S | Список стилей
+(S – Styles)
+Действие назн
+--- table 8: rows=3 cols=2
+   | Сочетание клавиш | Действие (описание макроса)
+   | Alt + T | Верхний индекс
+(T – Top)
+Действие назнач
+   | Alt + B | Нижний индекс
+(D – Bottom)
+Действие назн

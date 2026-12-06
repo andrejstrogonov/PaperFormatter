@@ -1,0 +1,2 @@
+[console_scripts]
+paperformatter = paperformatter.cli:main

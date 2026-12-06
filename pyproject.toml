@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperformatter"
+version = "0.1.0"
+description = "Генератор статей ВАК: правила журналов в SQLite и конвертация Markdown в Word"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["python-docx>=1.1"]
+
+[project.scripts]
+paperformatter = "paperformatter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: paperformatter
+Version: 0.1.0
+Summary: Генератор статей ВАК: правила журналов в SQLite и конвертация Markdown в Word
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: python-docx>=1.1
+
+# PaperFormatter
+Генератор стетей ВАК по правилам ВАК журналов
+Автоматически форматирует Markdown и проверяет в процентах актуальность и новизну

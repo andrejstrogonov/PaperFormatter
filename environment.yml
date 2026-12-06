@@ -1,0 +1,23 @@
+# Conda environment for PaperFormatter.
+# Create:   conda env create -f environment.yml
+# Activate: conda activate paperformatter
+# Then:     pip install -e .
+name: paperformatter
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # runtime
+      - python-docx>=1.1
+      # Word COM verification on Windows (optional but recommended here)
+      - pywin32>=306 ; sys_platform == "win32"
+      # development
+      - pytest>=8.0
+      - pytest-cov>=5.0
+      - ruff>=0.6
+      # install the paperformatter package itself in editable mode
+      - -e .
