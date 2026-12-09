@@ -14,6 +14,8 @@ from pathlib import Path
 from . import rules_db
 from .generator import generate_skeleton
 from .md2docx import convert_markdown
+from .gost_rules import GOST_PROFILES
+from .package_builder import build_package
 from .seed_data import PROFILES
 
 DEFAULT_DB = os.environ.get("PHDBLENDER_DB", "data/vak_rules.db")
@@ -21,11 +23,10 @@ DEFAULT_DB = os.environ.get("PHDBLENDER_DB", "data/vak_rules.db")
 
 def _open_db(args):
     db_path = getattr(args, "db", None) or DEFAULT_DB
-    if not Path(db_path).exists():
-        conn = rules_db.init_db(db_path)
+    existed = Path(db_path).exists()
+    conn = rules_db.init_db(db_path)
+    if not existed:
         print(f"Rule base created: {db_path}")
-    else:
-        conn = rules_db.connect(db_path)
     return conn
 
 
@@ -92,6 +93,22 @@ def cmd_ui(args):
     return run()
 
 
+def cmd_package(args):
+    outputs = build_package(
+        args.manifest,
+        args.out_dir,
+        args.db,
+        args.standard,
+        neo4j_uri=args.neo4j_uri,
+        mongo_uri=args.mongo_uri,
+        upload=not args.offline,
+    )
+    for path in outputs:
+        print(f"Word document written: {path}")
+    print(f"Word package created: {Path(args.out_dir)}")
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="phdblender",
@@ -129,6 +146,22 @@ def build_parser():
                         help="не нумеровать разделы")
     p_conv.set_defaults(func=cmd_convert)
 
+    p_package = sub.add_parser(
+        "build-package",
+        help="загрузить сведения в Neo4j/MongoDB и создать комплект Word по ГОСТ",
+    )
+    p_package.add_argument("manifest", help="JSON-манифест с Markdown-текстами")
+    p_package.add_argument("--db", default=DEFAULT_DB, help="SQLite-база правил")
+    p_package.add_argument("--standard", choices=GOST_PROFILES, default="gost-thesis")
+    p_package.add_argument("--out-dir", default="output/dissertation_package")
+    p_package.add_argument("--neo4j-uri", default=None)
+    p_package.add_argument("--mongo-uri", default=None)
+    p_package.add_argument(
+        "--offline", action="store_true",
+        help="не подключаться к Neo4j/MongoDB; только создать SQLite-правила и Word-файлы",
+    )
+    p_package.set_defaults(func=cmd_package)
+
     p_ui = sub.add_parser("ui", help="открыть редактор статьи с оценкой")
     p_ui.set_defaults(func=cmd_ui)
 
@@ -136,7 +169,7 @@ def build_parser():
 
 
 def rules_db_seed_profiles():
-    return list(PROFILES)
+    return [*PROFILES, *GOST_PROFILES]
 
 
 def main(argv=None):

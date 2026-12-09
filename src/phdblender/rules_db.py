@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from . import seed_data as seed
+from .gost_rules import ensure_gost_rules
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -83,6 +84,7 @@ def init_db(db_path, force=False):
     conn.executescript(SCHEMA)
     if not existed or not _has_data(conn):
         _load_seed(conn)
+    ensure_gost_rules(conn)
     return conn
 
 
