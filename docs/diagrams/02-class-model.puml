@@ -11,7 +11,7 @@ class DegreeRequirements {
   +articlesCount : int  <<n>>
   +vakPublicationsCount : int  <<m>>
   +patentsCount : int  <<p>>
-  +reviewsCount : int  <<k>>
+  +externalReviewsCount : int  <<k>>
   +validate() : ValidationResult
 }
 
@@ -28,10 +28,10 @@ class Candidate {
 
 class Supervisor {
   +fullName : String
-  +friends : List<Reviewer>
+  +position : String
 }
 
-class Reviewer {
+class ExternalReviewer {
   +fullName : String
   +organization : String
   +position : String
@@ -54,15 +54,16 @@ class Patent {
   +number : String
   +registrationDate : Date
 }
-class Review {
-  +author : Reviewer
+class ExternalReview {
+  +receivedDate : Date
+  +filePath : Path
   +verdict : String
 }
+
 Document <|-- Dissertation
 Document <|-- Abstract
 Document <|-- Article
 Document <|-- Patent
-Document <|-- Review
 
 class RulesProfile {
   +name : String  (template | journal)
@@ -70,6 +71,26 @@ class RulesProfile {
   +fields : String
   +font : String
   +lineSpacing : float
+}
+
+class OriginalityReport {
+  +source : String  (система, выбранная вузом или журналом)
+  +similarityPercent : float
+  +checkedAt : Date
+  +fragments : List<MatchedFragment>
+}
+
+class MatchedFragment {
+  +text : String
+  +sourceRef : String
+  +isCitedCorrectly : bool
+}
+
+class AIUsageEntry {
+  +tool : String
+  +stage : String  (план, черновик, перевод, редактура)
+  +description : String
+  +verifiedBy : String  (автор)
 }
 
 class DocumentGenerator {
@@ -83,18 +104,33 @@ class DocxExporter {
 DegreeRequirements --> DegreeMode
 DegreeRequirements ..> ValidationResult : produces
 Candidate "1" -- "1" Supervisor : научный руководитель
-Supervisor "1" *-- "0..*" Reviewer : друзья научрука
 Candidate "1" -- "0..*" Document : автор
-Review "0..*" --> "1" Reviewer : написан
-Review "0..*" --> "1" Document : отзыв на диссертацию/автореферат
+Document "1" o-- "0..*" OriginalityReport : проверен
+OriginalityReport "1" *-- "0..*" MatchedFragment
+Candidate "1" *-- "0..*" AIUsageEntry : журнал использования ИИ
+ExternalReview "0..*" --> "1" ExternalReviewer : написан
+ExternalReview "0..*" --> "1" Dissertation : отзыв на диссертацию
+ExternalReview "0..*" --> "1" Abstract : отзыв на автореферат
 Document --> RulesProfile : оформляется по
 DocumentGenerator ..> DegreeRequirements : использует
 DocumentGenerator ..> Document : создаёт
 DocxExporter ..> Document : конвертирует
 
 note right of DegreeRequirements
-  k = supervisor.friends.size
-  Для STUDENT: m = 0, p = 0, диссертация и автореферат не создаются,
-  отзывы не создаются.
+  Для STUDENT: m = 0, p = 0, k = 0,
+  диссертация, автореферат и отзывы не формируются.
+  Для ASPIRANT: k — число внешних отзывов,
+  полученных от рецензентов (не генерируется системой).
+end note
+
+note bottom of OriginalityReport
+  Система не изменяет текст, чтобы скрыть заимствования.
+  Отчёт импортируется из внешней проверки; фрагменты с совпадениями
+  автор исправляет (ссылка, цитата или переформулировка своими словами).
+end note
+
+note bottom of AIUsageEntry
+  Автор отвечает за содержание и источники.
+  Раздел о применении ИИ формируется по правилам журнала или вуза.
 end note
 @enduml

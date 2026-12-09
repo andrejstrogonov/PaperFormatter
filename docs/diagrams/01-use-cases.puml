@@ -7,21 +7,24 @@ skinparam actorStyle awesome
 actor "Студент" as Student
 actor "Аспирант\n(соискатель)" as Aspirant
 actor "Научный руководитель" as Supervisor
+actor "Внешний рецензент" as Reviewer
 actor "Редакция вестника" as Editor
 
 rectangle PhdBlender {
   usecase "Выбрать режим\n(Студент / Аспирант)" as UC_Mode
   usecase "Задать число статей n\nи публикаций ВАК m" as UC_Counts
-  usecase "Задать число патентов\nи число друзей научрука k" as UC_Patents
+  usecase "Задать число патентов p\nи число внешних отзывов k" as UC_Patents
 
   usecase "Сформировать статьи\nв вузовский вестник (n)" as UC_Articles
   usecase "Сформировать публикации\nВАК (m)" as UC_Vak
-  usecase "Сформировать патенты" as UC_PatentDoc
+  usecase "Зарегистрировать патенты (p)" as UC_PatentDoc
   usecase "Сформировать диссертацию" as UC_Dissertation
   usecase "Сформировать автореферат" as UC_Abstract
-  usecase "Сформировать отзывы (k)" as UC_Reviews
+  usecase "Загрузить полученные\nвнешние отзывы (k)" as UC_Reviews
 
   usecase "Проверить соответствие\nположению о присуждении степени" as UC_Check
+  usecase "Импортировать отчёт проверки\nна оригинальность" as UC_Originality
+  usecase "Вести журнал использования ИИ\nи подготовить раздел о нём" as UC_AIDisclosure
   usecase "Экспорт в Word (.docx)\nс оформлением журнала" as UC_Export
 }
 
@@ -34,15 +37,22 @@ Aspirant --> UC_Patents
 UC_Counts ..> UC_Articles : <<include>>
 UC_Counts ..> UC_Vak : <<include>> (только аспирант)
 UC_Patents ..> UC_PatentDoc : <<include>> (только аспирант)
-UC_Patents ..> UC_Reviews : <<include>> (k = число друзей научрука)
+UC_Patents ..> UC_Reviews : <<include>> (k отзывов)
 
 Aspirant --> UC_Dissertation
 Aspirant --> UC_Abstract
-Supervisor --> UC_Reviews : получает отзывы\nот своих друзей
+Supervisor --> UC_Reviews : передаёт полученные\nотзывы в систему
+Reviewer ..> UC_Reviews : пишет отзыв вне системы\nи передаёт автору
 Editor --> UC_Vak : принимает статьи
 
 UC_Dissertation ..> UC_Check : <<include>>
 UC_Abstract ..> UC_Check : <<include>>
+UC_Articles ..> UC_Originality : <<include>>
+UC_Vak ..> UC_Originality : <<include>>
+UC_Dissertation ..> UC_Originality : <<include>>
+UC_Articles ..> UC_AIDisclosure : <<include>>
+UC_Vak ..> UC_AIDisclosure : <<include>>
+UC_Dissertation ..> UC_AIDisclosure : <<include>>
 UC_Articles ..> UC_Export : <<include>>
 UC_Vak ..> UC_Export : <<include>>
 UC_Dissertation ..> UC_Export : <<include>>

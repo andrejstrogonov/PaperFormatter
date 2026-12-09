@@ -6,6 +6,7 @@ participant "MainWindow\n(UI)" as UI
 participant "DegreeRequirements" as Req
 participant "DocumentGenerator" as Gen
 participant "RulesDB\n(SQLite)" as DB
+participant "ReviewImporter" as Rev
 participant "DocxExporter" as Exp
 
 User -> UI : выбрать режим, ввести n, m, p, k
@@ -21,20 +22,22 @@ else требования выполнены
   DB --> Gen : RulesProfile
 
   loop n статей
-    Gen -> Gen : build Article
+    Gen -> Gen : build Article (черновик)
   end
 
   alt mode = ASPIRANT
     loop m публикаций ВАК
-      Gen -> Gen : build VakArticle
+      Gen -> Gen : build VakArticle (черновик)
     end
     loop p патентов
-      Gen -> Gen : build Patent
+      Gen -> Gen : build Patent (черновик)
     end
-    Gen -> Gen : build Dissertation
-    Gen -> Gen : build Abstract
-    loop k отзывов
-      Gen -> Gen : build Review(reviewer_i)
+    Gen -> Gen : build Dissertation (черновик)
+    Gen -> Gen : build Abstract (черновик)
+    loop k внешних отзывов
+      User -> Rev : загрузить файл отзыва рецензента
+      Rev -> Rev : проверить, что файл — отзыв\nна диссертацию или автореферат
+      Rev --> UI : отзыв добавлен (i из k)
     end
   end
 
