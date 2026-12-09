@@ -4,7 +4,7 @@ pytest.importorskip("PyQt6")
 
 from conftest import REPO_ROOT
 
-from paperformatter import rules_db, ui
+from phdblender import rules_db, ui
 
 SAMPLE = """# СТАТЬЯ
 
@@ -134,6 +134,6 @@ def test_cli_module_exposes_run():
 
 
 def test_run_entrypoint_exists():
-    from paperformatter.ui import run  # noqa: F401
-    from paperformatter.ui.main_window import PaperFormatterWindow
-    assert PaperFormatterWindow is ui.MainWindow
+    from phdblender.ui import run  # noqa: F401
+    from phdblender.ui.main_window import PhdBlenderWindow
+    assert PhdBlenderWindow is ui.MainWindow

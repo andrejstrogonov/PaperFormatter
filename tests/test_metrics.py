@@ -1,4 +1,4 @@
-from paperformatter import metrics
+from phdblender import metrics
 
 GOOD = """# СТАТЬЯ
 

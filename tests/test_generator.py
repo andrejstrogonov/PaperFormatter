@@ -1,7 +1,7 @@
 import pytest
 
-from paperformatter import rules_db
-from paperformatter.generator import generate_skeleton
+from phdblender import rules_db
+from phdblender.generator import generate_skeleton
 
 
 @pytest.fixture()

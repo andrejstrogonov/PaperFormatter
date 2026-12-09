@@ -1,4 +1,4 @@
-"""Input panel widgets for the PaperFormatter UI.
+"""Input panel widgets for the PhdBlender UI.
 
 Provides:
   - MarkdownEditor: text area for editing Markdown with word count

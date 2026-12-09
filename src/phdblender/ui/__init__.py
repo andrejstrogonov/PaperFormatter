@@ -1,4 +1,4 @@
-"""PyQt6 UI for PaperFormatter.
+"""PyQt6 UI for PhdBlender.
 
 Split-panel interface:
   - Left side: Markdown editor (.md/.txt), image uploader, bibliography
@@ -8,10 +8,10 @@ Split-panel interface:
 """
 import sys
 
-from .main_window import MainWindow, PaperFormatterWindow, ReferenceDialog
+from .main_window import MainWindow, PhdBlenderWindow, ReferenceDialog
 from .score_widgets import ScoreBoard, ScoreGauge
 
-__all__ = ["MainWindow", "PaperFormatterWindow", "ReferenceDialog",
+__all__ = ["MainWindow", "PhdBlenderWindow", "ReferenceDialog",
            "ScoreBoard", "ScoreGauge", "run"]
 
 

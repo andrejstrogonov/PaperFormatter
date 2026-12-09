@@ -1,6 +1,6 @@
-# Справка пользователя PaperFormatter
+# Справка пользователя PhdBlender
 
-PaperFormatter — программа для подготовки статей ВАК: правила журналов
+PhdBlender — программа для подготовки статей ВАК: правила журналов
 хранятся в SQLite, статья пишется в Markdown, а в Word (.docx) выдаётся уже
 оформленной по выбранному профилю (студенческий сборник A5 или журнал A4).
 Программа также оценивает черновик по трём локальным показателям:
@@ -12,10 +12,10 @@ PaperFormatter — программа для подготовки статей �
 
 ### Вариант А. Готовый установщик (рекомендуется для не-разработчиков)
 
-Запустите `PaperFormatter-Setup-0.1.0.exe`. Установщик размещается в папке
+Запустите `PhdBlender-Setup-0.1.0.exe`. Установщик размещается в папке
 профиля пользователя (права администратора не нужны), ставит встроенный
-Python и запускается кнопкой **«Запустить PaperFormatter»** в конце установки
-или через меню **Пуск → PaperFormatter**.
+Python и запускается кнопкой **«Запустить PhdBlender»** в конце установки
+или через меню **Пуск → PhdBlender**.
 
 ### Вариант Б. Из исходников (Python 3.10+)
 
@@ -29,17 +29,17 @@ pip install -e .[gui]
 
 ```cmd
 :: графический интерфейс
-python -m paperformatter ui
+python -m phdblender ui
 
 :: командная строка
-python -m paperformatter --help
+python -m phdblender --help
 ```
 
 ---
 
 ## 2. Быстрый старт (типовой сценарий)
 
-1. Откройте **PaperFormatter** (графический интерфейс).
+1. Откройте **PhdBlender** (графический интерфейс).
 2. Нажмите **«Скелет из шаблона»** — появится структура статьи с
    аннотациями, ключевыми словами и разделами на русском и английском.
 3. Заполните поля в квадратных скобках: ФИО, организацию, e-mail, УДК.
@@ -122,23 +122,23 @@ python -m paperformatter --help
 
 ```cmd
 :: создать/пересоздать базу правил из шаблона
-python -m paperformatter init-db --force
+python -m phdblender init-db --force
 
 :: показать правила профиля
-python -m paperformatter show --profile journal
+python -m phdblender show --profile journal
 
 :: сгенерировать скелет статьи
-python -m paperformatter generate --profile journal ^
+python -m phdblender generate --profile journal ^
     --author "Иванов Иван Иванович" -o article.md
 
 :: сконвертировать статью в Word (по профилю журнала)
-python -m paperformatter convert --profile journal article.md -o article.docx
+python -m phdblender convert --profile journal article.md -o article.docx
 
 :: без автонумерации разделов
-python -m paperformatter convert --no-numbering article.md -o article.docx
+python -m phdblender convert --no-numbering article.md -o article.docx
 
 :: смена базы правил (по умолчанию data/vak_rules.db)
-set PAPERFORMATTER_DB=C:\путь\vak_rules.db
+set PHDBLENDER_DB=C:\путь\vak_rules.db
 ```
 
 ---
@@ -204,7 +204,7 @@ sqlite3 data/vak_rules.db "UPDATE styles SET size_pt=12
    таблицы результатов, чтобы рецензент мог воспроизвести цифры из текста.
 6. **Список источников с DOI** — подтвердить, что каждая ссылка существует
    и даты соответствуют (для проверки «свежести» актуальности).
-7. **Копия правил издания** — `python -m paperformatter show --profile journal`
+7. **Копия правил издания** — `python -m phdblender show --profile journal`
    (или скрин вкладки «Правила»), чтобы рецензент видел, по каким правилам
    свёрстан документ.
 
@@ -227,7 +227,7 @@ data/
   vak_rules.db          SQLite: профили, правила, стили, разделы, ГОСТ-шаблоны
   VAKrules/             исходный шаблон TemplateFCSVSU.doc и дамп
   papers/               статьи: agent_ai_paper/paper/*.md, *.docx, figures/
-src/paperformatter/     пакет: rules_db, generator, md2docx, latexlite,
+src/phdblender/     пакет: rules_db, generator, md2docx, latexlite,
                         metrics, cli, ui/ (PyQt6)
 scripts/                extract_template.py, build_app.ps1, make_icon.py
 tests/                  pytest

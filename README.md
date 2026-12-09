@@ -1,4 +1,4 @@
-# PaperFormatter
+# PhdBlender
 
 Генератор статей ВАК по правилам журналов: правила хранятся в SQLite,
 статья пишется в Markdown и конвертируется в Word (.docx) с готовым
@@ -34,18 +34,18 @@ pip install -e .
 
 ```cmd
 :: создать/пересоздать базу правил
-python -m paperformatter init-db --force
+python -m phdblender init-db --force
 
 :: показать правила профиля
-python -m paperformatter show --profile template
+python -m phdblender show --profile template
 
 :: сгенерировать скелет статьи
-python -m paperformatter generate --profile journal ^
+python -m phdblender generate --profile journal ^
     --author "Иванов Иван Иванович" -o article.md
 
 :: сконвертировать статью в Word
-python -m paperformatter convert --profile journal article.md -o article.docx
-python -m paperformatter convert --profile template article.md -o article_A5.docx
+python -m phdblender convert --profile journal article.md -o article.docx
+python -m phdblender convert --profile template article.md -o article_A5.docx
 ```
 
 Параметр `--no-numbering` отключает автоматическую нумерацию разделов.
@@ -53,7 +53,7 @@ python -m paperformatter convert --profile template article.md -o article_A5.doc
 ## Графический интерфейс (PyQt)
 
 ```cmd
-python -m paperformatter ui
+python -m phdblender ui
 ```
 
 Окно разделено надвое:
@@ -70,7 +70,7 @@ python -m paperformatter ui
   факторами и методикой.
 
 Оценка считается на лету (с задержкой при наборе) модулем
-`paperformatter.metrics`. Это локальная воспроизводимая эвристика
+`phdblender.metrics`. Это локальная воспроизводимая эвристика
 (свежесть источников, тематические термины, маркеры новизны, повторы
 n-грамм, клише и сравнение с локальным корпусом), а не замена «Антиплагиату»
 и рецензии.
@@ -110,7 +110,7 @@ sqlite3 data/vak_rules.db "UPDATE styles SET size_pt=12
 ## Структура проекта
 
 ```
-src/paperformatter/   пакет: rules_db, generator, md2docx, latexlite, cli
+src/phdblender/   пакет: rules_db, generator, md2docx, latexlite, cli
 scripts/              извлечение правил из TemplateFCSVSU.doc
 data/VAKrules/        исходный шаблон .doc и дамп структуры
 data/papers/          статьи в Markdown и сконвертированные .docx

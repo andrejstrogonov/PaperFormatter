@@ -1,4 +1,4 @@
-"""Main split-panel window of PaperFormatter.
+"""Main split-panel window of PhdBlender.
 
 Left  - the article editor: Markdown text (saved to .md/.txt), figures,
         bibliography and the template formatting rules (SQLite, editable).
@@ -42,7 +42,7 @@ from ..generator import generate_skeleton
 from ..md2docx import convert_markdown
 from .score_widgets import ScoreBoard
 
-DEFAULT_DB = os.environ.get("PAPERFORMATTER_DB", "data/vak_rules.db")
+DEFAULT_DB = os.environ.get("PHDBLENDER_DB", "data/vak_rules.db")
 IMAGE_FILTER = "Изображения (*.png *.jpg *.jpeg *.tif *.tiff *.bmp);;Все файлы (*)"
 DOC_FILTER = ("Статьи (*.md *.txt);;Markdown (*.md);;Текст (*.txt)"
               ";;Все файлы (*)")
@@ -84,7 +84,7 @@ class ReferenceDialog(QDialog):
 class MainWindow(QMainWindow):
     def __init__(self, db_path=DEFAULT_DB):
         super().__init__()
-        self.setWindowTitle("PaperFormatter — редактор статьи ВАК")
+        self.setWindowTitle("PhdBlender — редактор статьи ВАК")
         self.resize(1320, 820)
         self.db_path = Path(db_path)
         self.conn = rules_db.init_db(self.db_path)
@@ -281,7 +281,7 @@ class MainWindow(QMainWindow):
         text = Path(path).read_text(encoding="utf-8", errors="replace")
         self.editor.setPlainText(text)
         self.current_path = Path(path)
-        self.setWindowTitle(f"PaperFormatter — {self.current_path.name}")
+        self.setWindowTitle(f"PhdBlender — {self.current_path.name}")
         self.reload_figure_list()
         self.reload_bibliography_list()
         self.refresh_metrics(animate=False)
@@ -303,7 +303,7 @@ class MainWindow(QMainWindow):
             target = target.with_suffix(".md")
         self._write_document(target)
         self.current_path = target
-        self.setWindowTitle(f"PaperFormatter — {target.name}")
+        self.setWindowTitle(f"PhdBlender — {target.name}")
         return True
 
     def _write_document(self, path):
@@ -529,4 +529,4 @@ class MainWindow(QMainWindow):
 
 
 # Backwards/forwards compatible name for the panel design.
-PaperFormatterWindow = MainWindow
+PhdBlenderWindow = MainWindow

@@ -1,9 +1,9 @@
 import pytest
 from conftest import REPO_ROOT
 
-from paperformatter import rules_db
-from paperformatter.latexlite import clean_inline_math, latex_to_text
-from paperformatter.md2docx import parse_blocks
+from phdblender import rules_db
+from phdblender.latexlite import clean_inline_math, latex_to_text
+from phdblender.md2docx import parse_blocks
 
 SAMPLE = """# ТЕСТОВАЯ СТАТЬЯ
 
@@ -59,7 +59,7 @@ def test_clean_inline_math():
 
 
 def test_convert_sample(tmp_path, db):
-    from paperformatter.md2docx import convert_markdown
+    from phdblender.md2docx import convert_markdown
     out = tmp_path / "out.docx"
     convert_markdown(SAMPLE, out, db, profile="template", base_dir=tmp_path)
     assert out.exists()
@@ -78,7 +78,7 @@ def test_convert_sample(tmp_path, db):
 def test_convert_real_article(tmp_path, db):
     from docx import Document
 
-    from paperformatter.md2docx import convert_markdown
+    from phdblender.md2docx import convert_markdown
     source = REPO_ROOT / "data/papers/agent_ai_paper/paper/vak_article.md"
     if not source.exists():
         pytest.skip("real article not found")
@@ -95,8 +95,8 @@ def test_convert_real_article(tmp_path, db):
 def test_convert_txt_cli(tmp_path):
     from docx import Document
 
-    from paperformatter.cli import main
-    from paperformatter.rules_db import init_db
+    from phdblender.cli import main
+    from phdblender.rules_db import init_db
 
     db_path = tmp_path / "rules.db"
     init_db(db_path).close()

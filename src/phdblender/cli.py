@@ -1,4 +1,4 @@
-"""Command line interface of PaperFormatter.
+"""Command line interface of PhdBlender.
 
 Commands:
     init-db                 create/fill the SQLite rule base
@@ -16,7 +16,7 @@ from .generator import generate_skeleton
 from .md2docx import convert_markdown
 from .seed_data import PROFILES
 
-DEFAULT_DB = os.environ.get("PAPERFORMATTER_DB", "data/vak_rules.db")
+DEFAULT_DB = os.environ.get("PHDBLENDER_DB", "data/vak_rules.db")
 
 
 def _open_db(args):
@@ -94,7 +94,7 @@ def cmd_ui(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="paperformatter",
+        prog="phdblender",
         description="Генератор статей ВАК: правила в SQLite, конвертация в Word")
     sub = parser.add_subparsers(dest="command", required=True)
 

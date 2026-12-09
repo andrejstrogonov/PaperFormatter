@@ -187,7 +187,7 @@ def profiles(conn):
 
 
 def main():
-    """CLI entry: python -m paperformatter.rules_db [db_path]"""
+    """CLI entry: python -m phdblender.rules_db [db_path]"""
     db_path = sys.argv[1] if len(sys.argv) > 1 else "data/vak_rules.db"
     conn = init_db(db_path, force="--force" in sys.argv)
     print(f"Rule base: {db_path}")

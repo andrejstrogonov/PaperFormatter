@@ -1,6 +1,6 @@
 import pytest
 
-from paperformatter import rules_db
+from phdblender import rules_db
 
 
 @pytest.fixture()
