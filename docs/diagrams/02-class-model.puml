@@ -1,0 +1,100 @@
+@startuml 02-class-model
+title PhdBlender: предметная модель (режимы, требования положения, документы)
+
+enum DegreeMode {
+  STUDENT
+  ASPIRANT
+}
+
+class DegreeRequirements {
+  +mode : DegreeMode
+  +articlesCount : int  <<n>>
+  +vakPublicationsCount : int  <<m>>
+  +patentsCount : int  <<p>>
+  +reviewsCount : int  <<k>>
+  +validate() : ValidationResult
+}
+
+class ValidationResult {
+  +ok : bool
+  +errors : List<String>
+}
+
+class Candidate {
+  +fullName : String
+  +university : String
+  +degreeProgram : String
+}
+
+class Supervisor {
+  +fullName : String
+  +friends : List<Reviewer>
+}
+
+class Reviewer {
+  +fullName : String
+  +organization : String
+  +position : String
+}
+
+abstract class Document {
+  +title : String
+  +language : String
+  +profile : RulesProfile
+  +toMarkdown() : String
+}
+
+class Dissertation
+class Abstract
+class Article {
+  +journal : String
+  +isVak : bool
+}
+class Patent {
+  +number : String
+  +registrationDate : Date
+}
+class Review {
+  +author : Reviewer
+  +verdict : String
+}
+Document <|-- Dissertation
+Document <|-- Abstract
+Document <|-- Article
+Document <|-- Patent
+Document <|-- Review
+
+class RulesProfile {
+  +name : String  (template | journal)
+  +pageFormat : String
+  +fields : String
+  +font : String
+  +lineSpacing : float
+}
+
+class DocumentGenerator {
+  +generate(req : DegreeRequirements, cand : Candidate) : List<Document>
+}
+
+class DocxExporter {
+  +export(doc : Document, path : Path) : Path
+}
+
+DegreeRequirements --> DegreeMode
+DegreeRequirements ..> ValidationResult : produces
+Candidate "1" -- "1" Supervisor : научный руководитель
+Supervisor "1" *-- "0..*" Reviewer : друзья научрука
+Candidate "1" -- "0..*" Document : автор
+Review "0..*" --> "1" Reviewer : написан
+Review "0..*" --> "1" Document : отзыв на диссертацию/автореферат
+Document --> RulesProfile : оформляется по
+DocumentGenerator ..> DegreeRequirements : использует
+DocumentGenerator ..> Document : создаёт
+DocxExporter ..> Document : конвертирует
+
+note right of DegreeRequirements
+  k = supervisor.friends.size
+  Для STUDENT: m = 0, p = 0, диссертация и автореферат не создаются,
+  отзывы не создаются.
+end note
+@enduml

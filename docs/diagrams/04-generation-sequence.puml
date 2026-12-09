@@ -1,0 +1,50 @@
+@startuml 04-generation-sequence
+title PhdBlender: взаимодействие компонентов при формировании пакета
+
+actor "Пользователь" as User
+participant "MainWindow\n(UI)" as UI
+participant "DegreeRequirements" as Req
+participant "DocumentGenerator" as Gen
+participant "RulesDB\n(SQLite)" as DB
+participant "DocxExporter" as Exp
+
+User -> UI : выбрать режим, ввести n, m, p, k
+UI -> Req : create(mode, n, m, p, k)
+Req -> Req : validate()
+alt требования не выполнены
+  Req --> UI : ValidationResult(errors)
+  UI --> User : показать ошибки
+else требования выполнены
+  Req --> UI : ok
+  UI -> Gen : generate(req, candidate)
+  Gen -> DB : load_profile(template|journal)
+  DB --> Gen : RulesProfile
+
+  loop n статей
+    Gen -> Gen : build Article
+  end
+
+  alt mode = ASPIRANT
+    loop m публикаций ВАК
+      Gen -> Gen : build VakArticle
+    end
+    loop p патентов
+      Gen -> Gen : build Patent
+    end
+    Gen -> Gen : build Dissertation
+    Gen -> Gen : build Abstract
+    loop k отзывов
+      Gen -> Gen : build Review(reviewer_i)
+    end
+  end
+
+  Gen --> UI : List<Document>
+  loop каждый документ
+    UI -> Exp : export(doc, path)
+    Exp -> DB : load_profile(doc.profile)
+    DB --> Exp : RulesProfile
+    Exp --> UI : путь к .docx
+  end
+  UI --> User : пакет готов, отчёт о комплектности
+end
+@enduml

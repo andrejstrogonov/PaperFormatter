@@ -1,0 +1,52 @@
+@startuml 01-use-cases
+title PhdBlender: варианты использования (режимы «Студент» и «Аспирант»)
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Студент" as Student
+actor "Аспирант\n(соискатель)" as Aspirant
+actor "Научный руководитель" as Supervisor
+actor "Редакция вестника" as Editor
+
+rectangle PhdBlender {
+  usecase "Выбрать режим\n(Студент / Аспирант)" as UC_Mode
+  usecase "Задать число статей n\nи публикаций ВАК m" as UC_Counts
+  usecase "Задать число патентов\nи число друзей научрука k" as UC_Patents
+
+  usecase "Сформировать статьи\nв вузовский вестник (n)" as UC_Articles
+  usecase "Сформировать публикации\nВАК (m)" as UC_Vak
+  usecase "Сформировать патенты" as UC_PatentDoc
+  usecase "Сформировать диссертацию" as UC_Dissertation
+  usecase "Сформировать автореферат" as UC_Abstract
+  usecase "Сформировать отзывы (k)" as UC_Reviews
+
+  usecase "Проверить соответствие\nположению о присуждении степени" as UC_Check
+  usecase "Экспорт в Word (.docx)\nс оформлением журнала" as UC_Export
+}
+
+Student --> UC_Mode
+Aspirant --> UC_Mode
+Student --> UC_Counts
+Aspirant --> UC_Counts
+Aspirant --> UC_Patents
+
+UC_Counts ..> UC_Articles : <<include>>
+UC_Counts ..> UC_Vak : <<include>> (только аспирант)
+UC_Patents ..> UC_PatentDoc : <<include>> (только аспирант)
+UC_Patents ..> UC_Reviews : <<include>> (k = число друзей научрука)
+
+Aspirant --> UC_Dissertation
+Aspirant --> UC_Abstract
+Supervisor --> UC_Reviews : получает отзывы\nот своих друзей
+Editor --> UC_Vak : принимает статьи
+
+UC_Dissertation ..> UC_Check : <<include>>
+UC_Abstract ..> UC_Check : <<include>>
+UC_Articles ..> UC_Export : <<include>>
+UC_Vak ..> UC_Export : <<include>>
+UC_Dissertation ..> UC_Export : <<include>>
+UC_Abstract ..> UC_Export : <<include>>
+UC_PatentDoc ..> UC_Export : <<include>>
+UC_Reviews ..> UC_Export : <<include>>
+@enduml
