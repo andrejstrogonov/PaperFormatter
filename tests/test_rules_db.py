@@ -55,6 +55,20 @@ def test_reference_types(db):
     assert "online_resource" in types
 
 
+def test_gost_profiles_seed_rules_and_standard_metadata(db):
+    thesis = rules_db.get_flat_rules(db, "gost-thesis")
+    report = rules_db.get_flat_rules(db, "gost-report")
+    assert thesis["margin_left_cm"] == "3"
+    assert thesis["bibliography_standard"] == "ГОСТ Р 7.0.100-2018"
+    assert report["font_size_pt"] == "14"
+    assert rules_db.get_meta(db, "gost-thesis")["standard"] == (
+        "ГОСТ Р 7.0.11-2011; ГОСТ Р 7.0.100-2018"
+    )
+    assert rules_db.get_meta(db, "gost-report")["standard"] == (
+        "ГОСТ 7.32-2017; ГОСТ Р 7.0.100-2018"
+    )
+
+
 def test_set_rule_updates(db):
     rules_db.set_rule(db, "template", "font", "font_size_pt", 15)
     assert rules_db.get_flat_rules(db, "template")["font_size_pt"] == "15"
@@ -62,8 +76,10 @@ def test_set_rule_updates(db):
 
 def test_init_is_idempotent(tmp_path):
     path = tmp_path / "rules.db"
-    rules_db.init_db(path)
+    first = rules_db.init_db(path)
+    first_count = len(rules_db.get_styles(first, "template"))
+    first.close()
     conn = rules_db.init_db(path)  # second open must not duplicate
-    count = len(rules_db.get_styles(conn, "template"))
-    assert count == conn.execute("SELECT COUNT(*) FROM styles WHERE profile='template'").fetchone()[0]
+    assert len(rules_db.get_styles(conn, "template")) == first_count
+    assert "gost-thesis" in rules_db.profiles(conn)
     conn.close()

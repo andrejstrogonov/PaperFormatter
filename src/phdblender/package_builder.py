@@ -11,8 +11,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-from .gost_rules import GOST_PROFILES
-from .rules_db import get_flat_rules, init_db
+from .gost_rules import GOST_PROFILE_NAMES
+from .rules_db import get_flat_rules, get_meta, init_db
 
 RELATION_TYPES = {
     "CHAIRS",
@@ -270,7 +270,7 @@ def _add_page_number(paragraph):
         run._r.append(element)
 
 
-def _new_document(profile, rules):
+def _new_document(rules, standard):
     doc = Document()
     section = doc.sections[0]
     section.page_width = Cm(float(rules["page_width_cm"]))
@@ -294,7 +294,7 @@ def _new_document(profile, rules):
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     _add_page_number(footer)
-    doc.core_properties.comments = GOST_PROFILES[profile]["standard"]
+    doc.core_properties.comments = standard
     return doc
 
 
@@ -327,9 +327,12 @@ def _add_markdown_text(doc, text):
 
 def generate_word_files(manifest, output_dir, conn, profile):
     """Generate separate supervisor, council and source-text DOCX files."""
-    if profile not in GOST_PROFILES:
+    if profile not in GOST_PROFILE_NAMES:
         raise ValueError(f"Unknown GOST profile: {profile}")
     rules = get_flat_rules(conn, profile)
+    standard = get_meta(conn, profile).get("standard")
+    if not standard:
+        raise ValueError(f"Missing GOST standard metadata for profile: {profile}")
     missing = {
         "page_width_cm", "page_height_cm", "margin_left_cm", "margin_right_cm",
         "margin_top_cm", "margin_bottom_cm", "font_name", "font_size_pt",
@@ -342,7 +345,7 @@ def generate_word_files(manifest, output_dir, conn, profile):
     outputs = []
 
     supervisor = manifest["supervisor"]
-    doc = _new_document(profile, rules)
+    doc = _new_document(rules, standard)
     doc.add_heading("Научный руководитель", 0)
     doc.add_heading(supervisor["name"], 1)
     for field, caption in (
@@ -360,7 +363,7 @@ def generate_word_files(manifest, output_dir, conn, profile):
     outputs.append(_save(doc, output_dir / "supervisor.docx"))
 
     council = manifest["council"]
-    doc = _new_document(profile, rules)
+    doc = _new_document(rules, standard)
     doc.add_heading(council["name"], 0)
     if council.get("organization"):
         doc.add_paragraph(f"Организация: {council['organization']}")
@@ -392,13 +395,13 @@ def generate_word_files(manifest, output_dir, conn, profile):
     outputs.append(_save(doc, output_dir / "council.docx"))
 
     for source in manifest["documents"]:
-        doc = _new_document(profile, rules)
+        doc = _new_document(rules, standard)
         doc.add_heading(source["title"], 0)
         _add_markdown_text(doc, source["text"])
         outputs.append(_save(doc, output_dir / f"{source['id']}.docx"))
 
     index = {
-        "standard": GOST_PROFILES[profile]["standard"],
+        "standard": standard,
         "profile": profile,
         "documents": [path.name for path in outputs],
     }
@@ -427,7 +430,7 @@ def build_package(
 ):
     """Load the manifest into the configured databases and write DOCX files."""
     manifest = load_manifest(manifest_path)
-    if profile not in GOST_PROFILES:
+    if profile not in GOST_PROFILE_NAMES:
         raise ValueError(f"Unknown GOST profile: {profile}")
     if upload:
         _neo4j_import(

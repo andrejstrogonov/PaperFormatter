@@ -6,7 +6,7 @@ the selected profile (template or journal).
 """
 import datetime
 
-from .rules_db import get_reference_types, get_rules, get_sections
+from .rules_db import get_meta, get_reference_types, get_rules, get_sections
 
 
 def generate_skeleton(conn, profile="template", author=None, title=None):
@@ -17,10 +17,7 @@ def generate_skeleton(conn, profile="template", author=None, title=None):
     pages = f"{text_rules.get('pages_min', '?')}–{text_rules.get('pages_max', '?')}"
     standard = get_rules(conn, profile).get("references", {}).get(
         "brackets", "[1]")
-    reference_standard = conn.execute(
-        "SELECT value FROM meta WHERE profile = ? AND key = 'reference_standard'",
-        (profile,)).fetchone()
-    reference_standard = reference_standard[0] if reference_standard else "ГОСТ"
+    reference_standard = get_meta(conn, profile).get("reference_standard", "ГОСТ")
 
     title = title or "НАЗВАНИЕ СТАТЬИ ПРОПИСНЫМИ БУКВАМИ"
     author = author or "[Фамилия Имя Отчество автора]"

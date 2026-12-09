@@ -4,7 +4,7 @@ import pytest
 from docx import Document
 
 from phdblender.package_builder import generate_word_files, load_manifest
-from phdblender.rules_db import init_db
+from phdblender.rules_db import get_flat_rules, init_db
 
 
 def _write_manifest(tmp_path, documents=None):
@@ -60,9 +60,7 @@ def test_generates_word_package_using_sqlite_gost_rules(tmp_path):
             "council.docx",
             "chapter-1.docx",
         }
-        assert conn.execute(
-            "SELECT value FROM rules WHERE profile = 'gost-thesis' AND name = 'font_size_pt'"
-        ).fetchone()[0] == "14"
+        assert get_flat_rules(conn, "gost-thesis")["font_size_pt"] == "14"
         supervisor = Document(tmp_path / "out" / "supervisor.docx")
         assert any("Иванов Иван Иванович" in paragraph.text for paragraph in supervisor.paragraphs)
         assert supervisor.styles["Normal"].font.size.pt == 14

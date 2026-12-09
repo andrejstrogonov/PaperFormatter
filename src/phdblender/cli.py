@@ -14,7 +14,7 @@ from pathlib import Path
 from . import rules_db
 from .generator import generate_skeleton
 from .md2docx import convert_markdown
-from .gost_rules import GOST_PROFILES
+from .gost_rules import GOST_PROFILE_NAMES
 from .package_builder import build_package
 from .seed_data import PROFILES
 
@@ -152,7 +152,7 @@ def build_parser():
     )
     p_package.add_argument("manifest", help="JSON-манифест с Markdown-текстами")
     p_package.add_argument("--db", default=DEFAULT_DB, help="SQLite-база правил")
-    p_package.add_argument("--standard", choices=GOST_PROFILES, default="gost-thesis")
+    p_package.add_argument("--standard", choices=GOST_PROFILE_NAMES, default="gost-thesis")
     p_package.add_argument("--out-dir", default="output/dissertation_package")
     p_package.add_argument("--neo4j-uri", default=None)
     p_package.add_argument("--mongo-uri", default=None)
@@ -169,7 +169,7 @@ def build_parser():
 
 
 def rules_db_seed_profiles():
-    return [*PROFILES, *GOST_PROFILES]
+    return [*PROFILES, *GOST_PROFILE_NAMES]
 
 
 def main(argv=None):

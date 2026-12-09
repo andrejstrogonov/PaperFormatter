@@ -426,12 +426,9 @@ class MainWindow(QMainWindow):
         for category, values in rules_db.get_rules(
                 self.conn, self.current_profile()).items():
             for name, value in values.items():
-                description = self.conn.execute(
-                    "SELECT description FROM rules WHERE profile=?"
-                    " AND category=? AND name=?",
-                    (self.current_profile(), category, name)).fetchone()
-                rows.append((category, name, value,
-                             description[0] if description else ""))
+                description = rules_db.get_rule_description(
+                    self.conn, self.current_profile(), category, name)
+                rows.append((category, name, value, description))
         self.rules_table.setRowCount(len(rows))
         for i, row in enumerate(rows):
             for j, cell in enumerate(row):

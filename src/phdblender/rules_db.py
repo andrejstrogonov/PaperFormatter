@@ -10,67 +10,14 @@ import sys
 from pathlib import Path
 
 from . import seed_data as seed
-from .gost_rules import ensure_gost_rules
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS meta (
-    profile TEXT NOT NULL,
-    key     TEXT NOT NULL,
-    value   TEXT NOT NULL,
-    PRIMARY KEY (profile, key)
-);
-
-CREATE TABLE IF NOT EXISTS rules (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    profile     TEXT NOT NULL,
-    category    TEXT NOT NULL,
-    name        TEXT NOT NULL,
-    value       TEXT NOT NULL,
-    description TEXT,
-    UNIQUE (profile, category, name)
-);
-
-CREATE TABLE IF NOT EXISTS styles (
-    id             INTEGER PRIMARY KEY AUTOINCREMENT,
-    profile        TEXT NOT NULL,
-    name           TEXT NOT NULL,
-    purpose        TEXT,
-    font           TEXT,
-    size_pt        REAL,
-    bold           INTEGER,
-    italic         INTEGER,
-    alignment      TEXT,
-    first_line_cm  REAL,
-    space_after_pt REAL,
-    UNIQUE (profile, name)
-);
-
-CREATE TABLE IF NOT EXISTS sections (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    profile     TEXT NOT NULL,
-    position    INTEGER NOT NULL,
-    level       INTEGER,
-    title       TEXT NOT NULL,
-    kind        TEXT NOT NULL,
-    numbered    INTEGER NOT NULL DEFAULT 0,
-    prompt      TEXT,
-    UNIQUE (profile, position)
-);
-
-CREATE TABLE IF NOT EXISTS reference_types (
-    id       INTEGER PRIMARY KEY AUTOINCREMENT,
-    type_name TEXT UNIQUE,
-    pattern  TEXT,
-    example  TEXT
-);
-"""
+from .sql_queries import script, statement
 
 
 def connect(db_path):
     """Open (and create if needed) the rule base."""
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute(statement("enable_foreign_keys"))
     return conn
 
 
@@ -81,15 +28,15 @@ def init_db(db_path, force=False):
         db_path.unlink()
     existed = db_path.exists()
     conn = connect(db_path)
-    conn.executescript(SCHEMA)
+    conn.executescript(script("schema.sql"))
     if not existed or not _has_data(conn):
         _load_seed(conn)
-    ensure_gost_rules(conn)
+    conn.executescript(script("gost_rules.sql"))
     return conn
 
 
 def _has_data(conn):
-    cur = conn.execute("SELECT COUNT(*) FROM rules")
+    cur = conn.execute(statement("count_rules"))
     return cur.fetchone()[0] > 0
 
 
@@ -97,35 +44,30 @@ def _load_seed(conn):
     for profile, kv in seed.META.items():
         for key, value in kv.items():
             conn.execute(
-                "INSERT OR REPLACE INTO meta (profile, key, value) VALUES (?, ?, ?)",
+                statement("insert_meta"),
                 (profile, key, value),
             )
     for profile, rows in seed.RULES.items():
         for category, name, value, description in rows:
             conn.execute(
-                "INSERT OR REPLACE INTO rules (profile, category, name, value, description)"
-                " VALUES (?, ?, ?, ?, ?)",
+                statement("insert_rule_seed"),
                 (profile, category, name, value, description),
             )
     for profile, rows in seed.STYLES.items():
         for name, purpose, font, size, bold, italic, align, indent, after in rows:
             conn.execute(
-                "INSERT OR REPLACE INTO styles (profile, name, purpose, font, size_pt,"
-                " bold, italic, alignment, first_line_cm, space_after_pt)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                statement("insert_style_seed"),
                 (profile, name, purpose, font, size, bold, italic, align, indent, after),
             )
     for profile in seed.PROFILES:
         for position, level, title, kind, numbered, prompt in seed.SECTIONS:
             conn.execute(
-                "INSERT OR REPLACE INTO sections (profile, position, level, title, kind,"
-                " numbered, prompt) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                statement("insert_section_seed"),
                 (profile, position, level, title, kind, numbered, prompt),
             )
     for type_name, pattern, example in seed.REFERENCE_TYPES:
         conn.execute(
-            "INSERT OR REPLACE INTO reference_types (type_name, pattern, example)"
-            " VALUES (?, ?, ?)",
+            statement("insert_reference_seed"),
             (type_name, pattern, example),
         )
     conn.commit()
@@ -134,7 +76,7 @@ def _load_seed(conn):
 def get_rules(conn, profile):
     """Return {category: {name: value}} for the profile."""
     out = {}
-    for row in conn.execute("SELECT category, name, value FROM rules WHERE profile = ?", (profile,)):
+    for row in conn.execute(statement("select_rules"), (profile,)):
         out.setdefault(row["category"], {})[row["name"]] = row["value"]
     return out
 
@@ -142,20 +84,19 @@ def get_rules(conn, profile):
 def get_flat_rules(conn, profile):
     """Return {name: value} ignoring categories."""
     return {row["name"]: row["value"] for row in conn.execute(
-        "SELECT name, value FROM rules WHERE profile = ?", (profile,))}
+        statement("select_flat_rules"), (profile,))}
 
 
 def get_meta(conn, profile):
     return {row["key"]: row["value"] for row in conn.execute(
-        "SELECT key, value FROM meta WHERE profile = ?", (profile,))}
+        statement("select_meta"), (profile,))}
 
 
 def get_styles(conn, profile):
     """Return {style_name: spec-dict} ordered by id."""
     out = {}
     for row in conn.execute(
-        "SELECT name, purpose, font, size_pt, bold, italic, alignment, first_line_cm,"
-        " space_after_pt FROM styles WHERE profile = ? ORDER BY id", (profile,)
+        statement("select_styles"), (profile,)
     ):
         out[row["name"]] = dict(row)
     return out
@@ -163,21 +104,17 @@ def get_styles(conn, profile):
 
 def get_sections(conn, profile):
     return [dict(row) for row in conn.execute(
-        "SELECT position, level, title, kind, numbered, prompt FROM sections"
-        " WHERE profile = ? ORDER BY position", (profile,))]
+        statement("select_sections"), (profile,))]
 
 
 def get_reference_types(conn):
     return [dict(row) for row in conn.execute(
-        "SELECT type_name, pattern, example FROM reference_types ORDER BY id")]
+        statement("select_reference_types"))]
 
 
 def set_rule(conn, profile, category, name, value, description=None):
     conn.execute(
-        "INSERT INTO rules (profile, category, name, value, description)"
-        " VALUES (?, ?, ?, ?, ?)"
-        " ON CONFLICT(profile, category, name) DO UPDATE SET value = excluded.value,"
-        " description = COALESCE(excluded.description, rules.description)",
+        statement("upsert_rule"),
         (profile, category, name, str(value), description),
     )
     conn.commit()
@@ -185,7 +122,14 @@ def set_rule(conn, profile, category, name, value, description=None):
 
 def profiles(conn):
     return [row["profile"] for row in conn.execute(
-        "SELECT DISTINCT profile FROM rules ORDER BY profile")]
+        statement("select_profiles"))]
+
+
+def get_rule_description(conn, profile, category, name):
+    row = conn.execute(
+        statement("select_rule_description"), (profile, category, name)
+    ).fetchone()
+    return row["description"] if row and row["description"] else ""
 
 
 def main():
