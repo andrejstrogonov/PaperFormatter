@@ -43,6 +43,8 @@ from ..docstore import get_cache
 from ..generator import generate_skeleton
 from ..md2docx import check_figures, convert_markdown
 from .ai_panel import AIPanel
+from .dissertation_panel import DissertationPanel
+from .ip_panel import IPDocsPanel
 from .score_widgets import ScoreBoard
 
 DEFAULT_DB = os.environ.get("PHDBLENDER_DB", "data/vak_rules.db")
@@ -183,6 +185,14 @@ class MainWindow(QMainWindow):
             self.editor,
             cache=get_cache(path=str(self.db_path.with_name("llm_cache.json"))))
         self.tabs.addTab(self.ai_panel, "ИИ-генерация")
+
+        # --- registrations & patents tab ---
+        self.ip_panel = IPDocsPanel(self.editor)
+        self.tabs.addTab(self.ip_panel, "Регистрации и патенты")
+
+        # --- dissertation assembly tab ---
+        self.dissertation_panel = DissertationPanel(self)
+        self.tabs.addTab(self.dissertation_panel, "Диссертация")
 
         # --- figures tab ---
         self.figures_list = QListWidget()

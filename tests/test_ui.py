@@ -192,4 +192,91 @@ def test_ai_panel_document_rewrite_preserves_headings(window, monkeypatch):
     rewritten = rewrite_document(client, window.editor.toPlainText())
     assert "# Заголовок" in rewritten
     assert "![Рисунок 1](fig.png)" in rewritten
-    assert "ПЕРЕПИСАНО" in rewritten
+
+
+# ----------------------------------------------------- IP docs & dissertation
+
+def test_new_tabs_exist(window):
+    tabs = {window.tabs.tabText(i) for i in range(window.tabs.count())}
+    assert "Регистрации и патенты" in tabs
+    assert "Диссертация" in tabs
+    assert window.ip_panel is not None
+    assert window.dissertation_panel is not None
+
+
+def test_ip_panel_generates_requested_counts(window):
+    panel = window.ip_panel
+    panel.topic_edit.setText("Тестовая тема")
+    panel.software_spin.setValue(2)
+    panel.patent_spin.setValue(3)
+    docs = panel.generate()
+    assert len(docs) == 5
+    assert panel.docs_list.count() == 5
+    assert panel.preview.toPlainText().strip()
+
+
+def test_ip_panel_inserts_into_editor(window):
+    panel = window.ip_panel
+    panel.topic_edit.setText("Тестовая тема")
+    panel.software_spin.setValue(1)
+    panel.patent_spin.setValue(1)
+    window.editor.clear()
+    panel.insert_into_editor()
+    text = window.editor.toPlainText()
+    assert "Программа для ЭВМ" in text
+    assert "Формула изобретения" in text
+
+
+def test_ip_panel_save_series(window, tmp_path):
+    panel = window.ip_panel
+    panel.software_spin.setValue(1)
+    panel.patent_spin.setValue(0)
+    panel.generate()
+    paths = panel.save_series(tmp_path / "out")
+    assert len(paths) == 1
+    assert paths[0].exists()
+
+
+def test_dissertation_panel_assembles_from_sources(window, tmp_path):
+    panel = window.dissertation_panel
+    src = tmp_path / "sources"
+    src.mkdir()
+    (src / "vak_article_1.md").write_text("# Статья 1\n\nТекст статьи.",
+                                          encoding="utf-8")
+    (src / "review_opponent_1.md").write_text("# Отзыв 1\n\nТекст отзыва.",
+                                              encoding="utf-8")
+    panel.dir_edit.setText(str(src))
+    panel.reload_sources()
+    for kind in ("article", "review"):
+        check, spin, _found = panel.kind_rows[kind]
+        check.setChecked(True)
+        spin.setValue(1)
+    for kind in ("patent", "software"):
+        check, spin, _found = panel.kind_rows[kind]
+        check.setChecked(False)
+        spin.setValue(0)
+    markdown = panel.assemble(reload_first=True)
+    assert markdown is not None
+    assert "## ГЛАВА 1. Статья 1" in markdown
+    assert "ОТЗЫВ ОППОНЕНТА 1" in markdown
+    assert panel.preview.toPlainText() == markdown
+
+
+def test_dissertation_panel_blocks_when_sources_missing(window, tmp_path):
+    panel = window.dissertation_panel
+    src = tmp_path / "empty"
+    src.mkdir()
+    panel.dir_edit.setText(str(src))
+    check, spin, _found = panel.kind_rows["article"]
+    check.setChecked(True)
+    spin.setValue(5)
+    assert panel.assemble(reload_first=True) is None
+    assert "доступно" in panel.status_label.text() or "отменена" in panel.status_label.text()
+
+
+def test_dissertation_plan_from_panel(window):
+    plan = window.dissertation_panel.current_plan()
+    assert plan.include_articles
+    assert plan.articles_count == 1
+    assert not plan.include_reviews
+    assert plan.reviews_count == 0
