@@ -7,14 +7,8 @@ Provides:
   - RulesEditor: text area for editing rules/templates
 """
 
-from PyQt6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QTextEdit, QLabel,
-    QPushButton, QFileDialog, QTableWidget, QTableWidgetItem,
-    QHeaderView, QMessageBox, QSpinBox
-)
-from PyQt6.QtWidgets import QListWidget, QInputDialog
-from PyQt6.QtCore import Qt, QSize
-from PyQt6.QtGui import QPixmap, QFont
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import QHBoxLayout, QLabel, QTextEdit, QVBoxLayout, QWidget
 
 
 class MarkdownEditor(QWidget):

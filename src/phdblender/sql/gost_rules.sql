@@ -4,7 +4,7 @@ INSERT OR REPLACE INTO meta (profile, key, value) VALUES
     ('gost-report', 'standard', 'ГОСТ 7.32-2017; ГОСТ Р 7.0.100-2018'),
     ('gost-report', 'description', 'Базовый профиль форматирования; проверьте требования организации.');
 
-INSERT INTO rules (profile, category, name, value, description) VALUES
+INSERT OR IGNORE INTO rules (profile, category, name, value, description) VALUES
     ('gost-thesis', 'gost', 'page_width_cm', '21', 'ГОСТ Р 7.0.11-2011; ГОСТ Р 7.0.100-2018'),
     ('gost-thesis', 'gost', 'page_height_cm', '29.7', 'ГОСТ Р 7.0.11-2011; ГОСТ Р 7.0.100-2018'),
     ('gost-thesis', 'gost', 'margin_left_cm', '3', 'ГОСТ Р 7.0.11-2011; ГОСТ Р 7.0.100-2018'),
@@ -35,7 +35,7 @@ ON CONFLICT(profile, category, name) DO UPDATE SET
     value = excluded.value,
     description = excluded.description;
 
-INSERT INTO reference_types (type_name, pattern, example) VALUES
+INSERT OR IGNORE INTO reference_types (type_name, pattern, example) VALUES
     ('GOST 7.0.100-2018 — book',
      'Автор(ы). Заглавие : сведения, относящиеся к заглавию. — Издание. — Место издания : Издатель, год. — Объем.',
      'Иванов И. И. Научное исследование : учебное пособие. — Москва : Наука, 2024. — 200 с.'),

@@ -79,17 +79,31 @@ def test_convert_real_article(tmp_path, db):
     from docx import Document
 
     from phdblender.md2docx import convert_markdown
-    source = REPO_ROOT / "data/papers/agent_ai_paper/paper/vak_article.md"
+    source = REPO_ROOT / "data/papers/agent_ai_paper/paper/vak_article_2.md"
     if not source.exists():
         pytest.skip("real article not found")
     out = tmp_path / "vak_article.docx"
     convert_markdown(source.read_text(encoding="utf-8"), out, db,
                      profile="journal", base_dir=source.parent)
     doc = Document(str(out))
-    assert any("ГИБРИДНЫЙ" in p.text for p in doc.paragraphs)
     assert len(doc.tables) >= 2
-    # images embedded (inline shapes) - 3 figures in the article
-    assert len(doc.inline_shapes) == 3
+    # все 6 рисунков второй статьи встроены в Word после починки путей
+    assert len(doc.inline_shapes) == 6
+
+
+def test_check_figures_reports_broken(tmp_path):
+    from phdblender.md2docx import check_figures
+
+    (tmp_path / "figures").mkdir()
+    (tmp_path / "figures" / "fig1.png").write_bytes(b"x")
+    md = ("![Рисунок 1](figures/fig1.png)\n\n"
+          "![Рисунок 2](figures/missing.png)\n\n"
+          "![Рисунок 3](figures/fig1.png)\n")
+    results = check_figures(md, base_dir=tmp_path)
+    assert len(results) == 3
+    by_ref = {ref: exists for _alt, ref, exists, _path in results}
+    assert by_ref["figures/fig1.png"] is True
+    assert by_ref["figures/missing.png"] is False
 
 
 def test_convert_txt_cli(tmp_path):

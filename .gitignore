@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+
+# Test and tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local data that must not be committed
+data/llm_cache.json
+data/llm_cache/
+.neo/
+.build/
+
+# Build artifacts
+output/
+*.docx
+*.exe
+
+# Secrets
+.env
+.env.*

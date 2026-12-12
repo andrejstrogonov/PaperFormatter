@@ -1,9 +1,11 @@
 """Checks from the activity diagrams 03, 05 and 06."""
 from dataclasses import dataclass, field
 
-from .models import (AI_STAGES, AIUsageEntry, DegreeMode, ExternalReview,
-                     OriginalityReport, ReviewTarget)
-
+from .models import (
+    AI_STAGES,
+    DegreeMode,
+    ReviewTarget,
+)
 
 STUDENT_ZERO_COUNTS = (
     "m (публикации ВАК)", "p (патенты)", "k (внешние отзывы)")

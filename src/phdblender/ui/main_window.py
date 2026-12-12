@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QAction, QFont
+from PyQt6.QtGui import QAction, QColor, QFont
 from PyQt6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -23,6 +23,7 @@ from PyQt6.QtWidgets import (
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QMessageBox,
     QPlainTextEdit,
@@ -38,8 +39,10 @@ from PyQt6.QtWidgets import (
 )
 
 from .. import metrics, rules_db
+from ..docstore import get_cache
 from ..generator import generate_skeleton
-from ..md2docx import convert_markdown
+from ..md2docx import check_figures, convert_markdown
+from .ai_panel import AIPanel
 from .score_widgets import ScoreBoard
 
 DEFAULT_DB = os.environ.get("PHDBLENDER_DB", "data/vak_rules.db")
@@ -123,6 +126,7 @@ class MainWindow(QMainWindow):
                 ("Сохранить как…", self.save_document_as),
                 ("Скелет из шаблона", self.load_skeleton_interactive),
                 ("Конвертировать в Word", self.convert_to_word),
+                ("ИИ-генерация", self.show_ai_tab),
         ):
             action = QAction(text, self)
             action.triggered.connect(slot)
@@ -174,6 +178,12 @@ class MainWindow(QMainWindow):
         text_layout.addLayout(buttons)
         self.tabs.addTab(text_widget, "Текст (.md / .txt)")
 
+        # --- AI generation tab ---
+        self.ai_panel = AIPanel(
+            self.editor,
+            cache=get_cache(path=str(self.db_path.with_name("llm_cache.json"))))
+        self.tabs.addTab(self.ai_panel, "ИИ-генерация")
+
         # --- figures tab ---
         self.figures_list = QListWidget()
         fig_widget = QWidget()
@@ -185,8 +195,11 @@ class MainWindow(QMainWindow):
         add_button.clicked.connect(self.add_figure_interactive)
         refresh_button = QPushButton("Обновить список")
         refresh_button.clicked.connect(self.reload_figure_list)
+        check_button = QPushButton("Проверить целостность")
+        check_button.clicked.connect(self.check_figures_interactive)
         fig_buttons.addWidget(add_button)
         fig_buttons.addWidget(refresh_button)
+        fig_buttons.addWidget(check_button)
         fig_buttons.addStretch()
         fig_layout.addLayout(fig_buttons)
         self.tabs.addTab(fig_widget, "Рисунки")
@@ -387,7 +400,28 @@ class MainWindow(QMainWindow):
 
     def reload_figure_list(self):
         self.figures_list.clear()
-        self.figures_list.addItems(self._figure_matches())
+        base_dir = self.current_path.parent if self.current_path else Path.cwd()
+        for _alt, reference, exists, _path in check_figures(
+                self.editor.toPlainText(), base_dir=base_dir):
+            item = QListWidgetItem(reference + ("  [не найден]" if not exists else ""))
+            if not exists:
+                item.setForeground(QColor(Qt.GlobalColor.red))
+            self.figures_list.addItem(item)
+
+    def check_figures_interactive(self):
+        base_dir = self.current_path.parent if self.current_path else Path.cwd()
+        results = check_figures(self.editor.toPlainText(), base_dir=base_dir)
+        if not results:
+            QMessageBox.information(self, "Рисунки", "В тексте нет рисунков.")
+            return
+        missing = [ref for _alt, ref, exists, _path in results if not exists]
+        if missing:
+            QMessageBox.warning(
+                self, "Битые рисунки",
+                "Не найдены файлы рисунков:\n" + "\n".join(f"  • {m}" for m in missing))
+        else:
+            QMessageBox.information(
+                self, "Рисунки", f"Все рисунки ({len(results)}) найдены — файлы на месте.")
 
     # -------------------------------------------------------- references
 
@@ -449,6 +483,12 @@ class MainWindow(QMainWindow):
             self.reload_bibliography_list()
         elif self.tabs.tabText(index) == "Рисунки":
             self.reload_figure_list()
+
+    def show_ai_tab(self):
+        for i in range(self.tabs.count()):
+            if self.tabs.tabText(i) == "ИИ-генерация":
+                self.tabs.setCurrentIndex(i)
+                break
 
     # ------------------------------------------------------------- metrics
 

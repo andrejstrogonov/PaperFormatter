@@ -8,10 +8,11 @@ Split-panel interface:
 """
 import sys
 
+from .ai_panel import AIPanel
 from .main_window import MainWindow, PhdBlenderWindow, ReferenceDialog
 from .score_widgets import ScoreBoard, ScoreGauge
 
-__all__ = ["MainWindow", "PhdBlenderWindow", "ReferenceDialog",
+__all__ = ["AIPanel", "MainWindow", "PhdBlenderWindow", "ReferenceDialog",
            "ScoreBoard", "ScoreGauge", "run"]
 
 

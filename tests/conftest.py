@@ -11,3 +11,14 @@ REPO_ROOT = SRC.parent
 
 # Run Qt tests offscreen so no window pops up on the desktop.
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import pytest
+
+
+@pytest.fixture(scope="session")
+def qapp():
+    """A shared QApplication for Qt widgets (replaces pytest-qt)."""
+    from PyQt6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    yield app

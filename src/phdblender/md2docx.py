@@ -282,6 +282,22 @@ def _add_hyperlink(paragraph, text, url):
     paragraph._element.append(hyperlink)
 
 
+def check_figures(md_text, base_dir=None):
+    """Verify image references in a Markdown document.
+
+    Returns a list of ``(alt, reference, exists, resolved_path)`` so the UI
+    can highlight and report broken pictures before conversion to Word.
+    """
+    results = []
+    pattern = re.compile(r"^!\[(.*?)\]\((.+?)\)\s*$", re.MULTILINE)
+    for alt, path in pattern.findall(md_text):
+        image = Path(path)
+        if not image.is_absolute() and base_dir is not None:
+            image = Path(base_dir) / image
+        results.append((alt, path, image.exists(), image))
+    return results
+
+
 def convert_markdown(md_text, out_path, conn, profile="template",
                      number_sections=True, base_dir=None):
     """Convert article Markdown to .docx applying the rule base."""

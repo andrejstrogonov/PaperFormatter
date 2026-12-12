@@ -1,10 +1,18 @@
 from datetime import date
 
-from phdblender.degree import (AIUsageEntry, DegreeMode, DegreeRequirements,
-                               ExternalReview, ExternalReviewer,
-                               OriginalityReport, ReviewTarget,
-                               check_ai_entry, import_review,
-                               missing_external_reviews, originality_passes)
+from phdblender.degree import (
+    AIUsageEntry,
+    DegreeMode,
+    DegreeRequirements,
+    ExternalReview,
+    ExternalReviewer,
+    OriginalityReport,
+    ReviewTarget,
+    check_ai_entry,
+    import_review,
+    missing_external_reviews,
+    originality_passes,
+)
 
 REVIEWER = ExternalReviewer("Петров П. П.", "ВУЗ", "профессор")
 

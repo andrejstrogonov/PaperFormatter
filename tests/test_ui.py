@@ -137,3 +137,59 @@ def test_run_entrypoint_exists():
     from phdblender.ui import run  # noqa: F401
     from phdblender.ui.main_window import PhdBlenderWindow
     assert PhdBlenderWindow is ui.MainWindow
+
+
+# ---------------------------------------------------------------- AI panel
+
+def test_ai_panel_tab_exists(window):
+    tabs = {window.tabs.tabText(i) for i in range(window.tabs.count())}
+    assert "ИИ-генерация" in tabs
+    assert window.ai_panel is not None
+    from phdblender.ui.ai_panel import PRESET_REWRITE_DOCUMENT
+    assert window.ai_panel.preset_combo.count() >= 5
+    assert PRESET_REWRITE_DOCUMENT in [
+        window.ai_panel.preset_combo.itemText(i)
+        for i in range(window.ai_panel.preset_combo.count())]
+
+
+def test_ai_panel_fields_have_defaults(window):
+    panel = window.ai_panel
+    assert panel.base_url_edit.text().strip()
+    assert panel.model_edit.text().strip()
+    assert panel.cache is not None
+
+
+def test_show_ai_tab_selects_panel(window):
+    window.show_ai_tab()
+    assert window.tabs.currentWidget() is window.ai_panel
+
+
+def test_ai_panel_client_talks_to_backend(window, monkeypatch):
+    from phdblender import llm
+
+    def fake_post_json(url, headers, payload, timeout):
+        return {"choices": [{"message": {"content": "ИИ-ответ модели"}}]}
+
+    monkeypatch.setattr(llm, "_post_json", fake_post_json)
+    panel = window.ai_panel
+    client = panel._make_client()
+    answer = client.chat([{"role": "user", "content": "привет"}])
+    assert answer == "ИИ-ответ модели"
+    assert panel.cache.stats()["entries"] > 0
+
+
+def test_ai_panel_document_rewrite_preserves_headings(window, monkeypatch):
+    from phdblender.llm import rewrite_document
+
+    def fake_post_json(url, headers, payload, timeout):
+        return {"choices": [{"message": {"content": "ПЕРЕПИСАНО"}}]}
+
+    monkeypatch.setattr("phdblender.llm._post_json", fake_post_json)
+    window.editor.setPlainText(
+        "# Заголовок\n\nДлинный абзац про машинное обучение и нейросети, "
+        "который будет переписан.\n\n![Рисунок 1](fig.png)\n")
+    client = window.ai_panel._make_client()
+    rewritten = rewrite_document(client, window.editor.toPlainText())
+    assert "# Заголовок" in rewritten
+    assert "![Рисунок 1](fig.png)" in rewritten
+    assert "ПЕРЕПИСАНО" in rewritten

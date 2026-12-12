@@ -1,4 +1,10 @@
-"""Import dissertation package data and generate GOST-formatted Word files."""
+"""Import dissertation package data and generate GOST-formatted Word files.
+
+Валидация манифеста намеренно поднимает ``ValueError`` (смешанные ошибки
+типа и значения), поэтому правило TRY004 отключено для этого файла.
+"""
+
+# ruff: noqa: TRY004
 
 import json
 import os
