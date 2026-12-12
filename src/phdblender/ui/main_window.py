@@ -38,12 +38,13 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from .. import metrics, rules_db
+from .. import metrics, roles, rules_db
 from ..docstore import get_cache
 from ..generator import generate_skeleton
 from ..md2docx import check_figures, convert_markdown
 from .ai_panel import AIPanel
 from .dissertation_panel import DissertationPanel
+from .format_panel import FormatPanel
 from .ip_panel import IPDocsPanel
 from .score_widgets import ScoreBoard
 
@@ -96,6 +97,7 @@ class MainWindow(QMainWindow):
         self.current_path = None
         self.last_result = None
         self._profiles = rules_db.profiles(self.conn) or ["template", "journal"]
+        self.role_profile = roles.default_profile()
 
         self._build_toolbar()
         self._build_splitter()
@@ -112,6 +114,8 @@ class MainWindow(QMainWindow):
         self._debounce.timeout.connect(self._on_text_changed)
         self.editor.textChanged.connect(self._debounce.start)
 
+        self._apply_role_permissions()
+
     def _on_text_changed(self):
         self.refresh_metrics()
 
@@ -121,6 +125,7 @@ class MainWindow(QMainWindow):
         bar = QToolBar("main")
         bar.setMovable(False)
         self.addToolBar(bar)
+        self.toolbar = bar
 
         for text, slot in (
                 ("Открыть…", self.open_document),
@@ -142,6 +147,14 @@ class MainWindow(QMainWindow):
             self.profile_combo.setCurrentText("journal")
         self.profile_combo.currentTextChanged.connect(self.reload_rules_table)
         bar.addWidget(self.profile_combo)
+
+        bar.addSeparator()
+        bar.addWidget(QLabel("  Роль: "))
+        self.role_combo = QComboBox()
+        for role in roles.Role:
+            self.role_combo.addItem(roles.ROLE_LABELS[role], userData=role)
+        self.role_combo.currentIndexChanged.connect(self._on_role_changed)
+        bar.addWidget(self.role_combo)
 
     # ------------------------------------------------------------ splitter
 
@@ -193,6 +206,11 @@ class MainWindow(QMainWindow):
         # --- dissertation assembly tab ---
         self.dissertation_panel = DissertationPanel(self)
         self.tabs.addTab(self.dissertation_panel, "Диссертация")
+
+        # --- docx formatting tab ---
+        self.format_panel = FormatPanel(self)
+        self.format_panel.reload_profiles(self._profiles)
+        self.tabs.addTab(self.format_panel, "Форматирование DOCX")
 
         # --- figures tab ---
         self.figures_list = QListWidget()
@@ -376,6 +394,62 @@ class MainWindow(QMainWindow):
     def current_profile(self):
         return self.profile_combo.currentText()
 
+    # ------------------------------------------------------ role permissions
+
+    def _on_role_changed(self, index):
+        role = self.role_combo.itemData(index)
+        if role is None:
+            return
+        self.role_profile = roles.get_profile(role)
+        self._apply_role_permissions()
+        self.statusBar().showMessage(
+            f"Роль: {roles.ROLE_LABELS[role]} — "
+            f"{len(self.role_profile.features)} доступных функций", 6000)
+
+    def _apply_role_permissions(self):
+        """Показать/скрыть и разрешить/запретить функции по роли.
+
+        Студент: редактор, рисунки, литература, конвертация в Word,
+        форматирование .docx и просмотр правил. Аспирант: полный доступ —
+        плюс правка правил в SQLite, ИИ-генерация, регистрации и патенты,
+        сборка диссертации и выгрузка отчёта.
+        """
+        if not hasattr(self, "tabs"):
+            return
+        tab_permissions = {
+            "ИИ-генерация": "ai_generation",
+            "Регистрации и патенты": "ip_docs",
+            "Диссертация": "dissertation",
+        }
+        for i in range(self.tabs.count()):
+            feature = tab_permissions.get(self.tabs.tabText(i))
+            if feature:
+                self._set_tab_visible(i, self.role_profile.can(feature))
+        self.format_panel.format_button.setEnabled(
+            self.role_profile.can("format_docx"))
+
+        editable = self.role_profile.can("edit_rules")
+        self.rules_table.setEditTriggers(
+            QTableWidget.EditTrigger.DoubleClicked
+            | QTableWidget.EditTrigger.EditKeyPressed
+            | QTableWidget.EditTrigger.AnyKeyPressed
+            if editable else QTableWidget.EditTrigger.NoEditTriggers)
+        for button in self._find_layout_buttons(self.tabs):
+            if button.text() == "Сохранить изменения в SQLite":
+                button.setEnabled(editable)
+        if hasattr(self, "download_button"):
+            self.download_button.setEnabled(self.role_profile.can("reports"))
+        for action in self.toolbar.actions():
+            if action.text() == "ИИ-генерация":
+                action.setEnabled(self.role_profile.can("ai_generation"))
+
+    def _set_tab_visible(self, index, visible):
+        self.tabs.setTabVisible(index, visible)
+
+    @staticmethod
+    def _find_layout_buttons(widget):
+        return widget.findChildren(QPushButton)
+
     # ------------------------------------------------------------ figures
 
     def add_figure_interactive(self):
@@ -479,6 +553,11 @@ class MainWindow(QMainWindow):
                 self.rules_table.setItem(i, j, QTableWidgetItem(str(cell)))
 
     def save_rules_table(self):
+        denied = self.role_profile.check("edit_rules")
+        if denied.reason:
+            self.statusBar().showMessage(
+                f"Сохранение правил отклонено: {denied.reason}", 6000)
+            return None
         profile = self.current_profile()
         for i in range(self.rules_table.rowCount()):
             category = self.rules_table.item(i, 0).text()
@@ -487,6 +566,7 @@ class MainWindow(QMainWindow):
             rules_db.set_rule(self.conn, profile, category, name, value)
         self.statusBar().showMessage(
             f"Правила профиля «{profile}» сохранены в {self.db_path}", 6000)
+        return True
 
     def _on_tab_changed(self, index):
         if self.tabs.tabText(index) == "Литература":
@@ -554,6 +634,11 @@ class MainWindow(QMainWindow):
         return self.write_report(target)
 
     def write_report(self, path):
+        denied = self.role_profile.check("reports")
+        if denied.reason:
+            self.statusBar().showMessage(
+                f"Отчёт не сохранён: {denied.reason}", 6000)
+            return None
         result = self.last_result or self.refresh_metrics(animate=False)
         text = metrics.report_text(
             result, source=str(self.current_path or "несохранённая статья"),

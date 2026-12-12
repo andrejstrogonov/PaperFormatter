@@ -3,8 +3,9 @@ import pytest
 pytest.importorskip("PyQt6")
 
 from conftest import REPO_ROOT
+from PyQt6.QtWidgets import QTableWidget
 
-from phdblender import rules_db, ui
+from phdblender import roles, rules_db, ui
 
 SAMPLE = """# СТАТЬЯ
 
@@ -23,8 +24,29 @@ SAMPLE = """# СТАТЬЯ
 @pytest.fixture()
 def window(qapp, tmp_path):
     win = ui.MainWindow(db_path=tmp_path / "rules.db")
+    win.role_combo.setCurrentIndex(1)  # аспирант — полный доступ
     yield win
     win.close()
+
+
+def test_student_role_limits_ui(qapp, tmp_path):
+    win = ui.MainWindow(db_path=tmp_path / "rules.db")
+    try:
+        visibility = {win.tabs.tabText(i): win.tabs.isTabVisible(i)
+                      for i in range(win.tabs.count())}
+        assert visibility["ИИ-генерация"] is False
+        assert visibility["Регистрации и патенты"] is False
+        assert visibility["Диссертация"] is False
+        assert visibility["Форматирование DOCX"] is True
+        assert win.role_profile.role is roles.Role.STUDENT
+        assert win.role_profile.can("format_docx")
+        assert win.format_panel.format_button.isEnabled()
+        assert not win.role_profile.can("edit_rules")
+        assert win.rules_table.editTriggers() == \
+            QTableWidget.EditTrigger.NoEditTriggers
+        assert win.download_button.isEnabled() is False
+    finally:
+        win.close()
 
 
 def test_editor_and_gauges_exist(window):
